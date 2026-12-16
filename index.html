@@ -46,13 +46,13 @@
         body[data-theme="glass"] {
             --bg-surface: #e0e7ff;
             --bg-gradient: radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.28) 0%, transparent 42%),
-                           radial-gradient(circle at 88% 15%, rgba(129, 140, 248, 0.3) 0%, transparent 45%),
+                           radial-gradient(circle at 88% 15%, rgba(129, 140, 248, 0.30) 0%, transparent 45%),
                            radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.18) 0%, transparent 50%),
                            linear-gradient(135deg, #eef2ff 0%, #e0f2fe 50%, #f0fdf4 100%);
-            --card-bg: rgba(255, 255, 255, 0.76);
+            --card-bg: rgba(255, 255, 255, 0.78);
             --card-border: rgba(255, 255, 255, 0.65);
-            --input-bg: rgba(255, 255, 255, 0.85);
-            --input-readonly-bg: rgba(241, 245, 249, 0.7);
+            --input-bg: rgba(255, 255, 255, 0.88);
+            --input-readonly-bg: rgba(241, 245, 249, 0.75);
             --shadow-sm: 0 4px 16px rgba(30, 58, 138, 0.07);
             --shadow-md: 0 12px 32px rgba(30, 58, 138, 0.11);
             --card-backdrop: blur(14px);
@@ -79,7 +79,7 @@
         }
 
         body[data-theme="glass"][data-dark="true"] {
-            --card-bg: rgba(30, 41, 59, 0.72);
+            --card-bg: rgba(30, 41, 59, 0.74);
             --card-border: rgba(148, 163, 184, 0.22);
             --card-backdrop: blur(16px);
         }
@@ -96,6 +96,7 @@
             color: var(--text-main);
             min-height: 100vh;
             padding-bottom: 44px;
+            overflow-x: hidden;
             transition: background 0.3s ease, color 0.25s ease;
         }
 
@@ -107,6 +108,11 @@
             color: var(--text-main);
         }
 
+        body[data-dark="true"] .form-select option {
+            background-color: #0f172a;
+            color: #f1f5f9;
+        }
+
         body[data-dark="true"] .form-control::placeholder {
             color: #64748b;
         }
@@ -116,6 +122,12 @@
             background-color: var(--input-readonly-bg) !important;
             color: var(--text-main);
             border-color: rgba(148, 163, 184, 0.25);
+        }
+
+        body[data-dark="true"] .badge.bg-light {
+            background-color: rgba(148, 163, 184, 0.16) !important;
+            color: #e2e8f0 !important;
+            border-color: rgba(148, 163, 184, 0.25) !important;
         }
 
         body[data-dark="true"] .text-muted {
@@ -139,6 +151,16 @@
             border-bottom-color: rgba(148, 163, 184, 0.2);
         }
 
+        body[data-dark="true"] .btn-outline-dark {
+            color: #e2e8f0;
+            border-color: rgba(148, 163, 184, 0.35);
+        }
+
+        body[data-dark="true"] .btn-outline-dark:hover {
+            background-color: rgba(148, 163, 184, 0.2);
+            color: #ffffff;
+        }
+
         /* ==========================================
            Top Navigation Bar & Theme Controls
            ========================================== */
@@ -155,11 +177,17 @@
         .brand-title {
             color: #ffffff;
             font-weight: 600;
-            font-size: 1.05rem;
+            font-size: 1.02rem;
             display: flex;
             align-items: center;
             gap: 10px;
             text-decoration: none;
+            cursor: pointer;
+        }
+
+        .brand-title:hover {
+            color: #ffffff;
+            opacity: 0.95;
         }
 
         .brand-emblem {
@@ -171,11 +199,12 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.25rem;
+            font-size: 1.2rem;
+            flex-shrink: 0;
         }
 
         .brand-subtitle {
-            font-size: 0.74rem;
+            font-size: 0.72rem;
             font-weight: 300;
             opacity: 0.88;
             display: block;
@@ -193,9 +222,9 @@
             border: none;
             background: transparent;
             color: rgba(255, 255, 255, 0.92);
-            padding: 7px 16px;
+            padding: 7px 15px;
             border-radius: 50px;
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             font-weight: 500;
             transition: all 0.2s ease;
             display: inline-flex;
@@ -233,16 +262,23 @@
             background: rgba(255, 255, 255, 0.24);
         }
 
-        .demo-badge {
-            background: rgba(255, 193, 7, 0.22);
-            border: 1px solid rgba(255, 193, 7, 0.65);
-            color: #fff3cd;
-            font-size: 0.74rem;
+        .env-badge {
+            background: rgba(16, 185, 129, 0.22);
+            border: 1px solid rgba(16, 185, 129, 0.6);
+            color: #d1fae5;
+            font-size: 0.72rem;
             padding: 4px 10px;
             border-radius: 50px;
-            display: none;
+            display: inline-flex;
             align-items: center;
             gap: 5px;
+            white-space: nowrap;
+        }
+
+        .env-badge.demo {
+            background: rgba(255, 193, 7, 0.22);
+            border-color: rgba(255, 193, 7, 0.65);
+            color: #fff3cd;
         }
 
         /* ==========================================
@@ -266,6 +302,8 @@
            Phase 1: Date/Time Banner, GPS Radar & Form Card
            ========================================== */
         .datetime-banner {
+            max-width: 620px;
+            margin: 0 auto 20px;
             background: var(--card-bg);
             backdrop-filter: var(--card-backdrop);
             -webkit-backdrop-filter: var(--card-backdrop);
@@ -275,7 +313,6 @@
             border: 1px solid var(--card-border);
             border-left: 5px solid var(--primary-color);
             text-align: center;
-            margin-bottom: 20px;
         }
 
         .thai-date {
@@ -306,11 +343,11 @@
 
         .logo-container {
             text-align: center;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
 
         .logo-img {
-            max-height: 94px;
+            max-height: 92px;
             border-radius: 14px;
             object-fit: contain;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
@@ -339,48 +376,68 @@
             color: #ffffff;
         }
 
+        .spin-icon {
+            display: inline-block;
+            animation: spinRotate 0.8s linear infinite;
+        }
+
+        @keyframes spinRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
         /* Visual GPS Radar & Distance Meter */
         .gps-radar-box {
             display: none;
             align-items: center;
-            justify-content: center;
             gap: 12px;
-            padding: 12px;
+            margin-top: 10px;
+            padding: 10px 14px;
             border-radius: 12px;
             background: rgba(13, 110, 253, 0.08);
-            border: 1px dashed rgba(13, 110, 253, 0.4);
-            margin-top: 10px;
+            border: 1px dashed rgba(13, 110, 253, 0.35);
         }
 
         .radar-ring {
-            width: 22px;
-            height: 22px;
+            width: 24px;
+            height: 24px;
             border-radius: 50%;
             background: var(--primary-color);
             position: relative;
+            flex-shrink: 0;
         }
 
+        .radar-ring::before,
         .radar-ring::after {
             content: "";
             position: absolute;
-            inset: -6px;
+            inset: 0;
             border-radius: 50%;
             border: 2px solid var(--primary-color);
-            animation: radarPulse 1.3s infinite ease-out;
+            animation: radarPulse 1.5s ease-out infinite;
+        }
+
+        .radar-ring::after {
+            animation-delay: 0.75s;
         }
 
         @keyframes radarPulse {
-            0% { transform: scale(0.6); opacity: 0.95; }
-            100% { transform: scale(1.8); opacity: 0; }
+            0% { transform: scale(1); opacity: 0.9; }
+            100% { transform: scale(2.3); opacity: 0; }
         }
 
         .distance-meter-box {
             display: none;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: rgba(148, 163, 184, 0.08);
+            border: 1px solid var(--card-border);
         }
 
         .distance-bar-track {
-            height: 8px;
+            width: 100%;
+            height: 9px;
             border-radius: 50px;
             background: rgba(148, 163, 184, 0.25);
             overflow: hidden;
@@ -390,48 +447,64 @@
             height: 100%;
             width: 0%;
             border-radius: 50px;
-            transition: width 0.45s ease, background-color 0.3s ease;
+            transition: width 0.5s ease, background-color 0.3s ease;
         }
 
         .location-status {
+            display: none;
             padding: 10px 14px;
             border-radius: 12px;
-            margin-bottom: 15px;
+            margin-bottom: 16px;
             text-align: center;
-            font-weight: 500;
+            font-weight: 600;
             font-size: 0.92rem;
-            display: none;
         }
 
         .valid-location {
-            background-color: #d1e7dd;
-            color: #0f5132;
-            border: 1px solid #badbcc;
+            background-color: rgba(16, 185, 129, 0.14);
+            color: #059669;
+            border: 1px solid rgba(16, 185, 129, 0.35);
         }
 
         .invalid-location {
-            background-color: #f8d7da;
-            color: #842029;
-            border: 1px solid #f5c2c7;
+            background-color: rgba(239, 68, 68, 0.14);
+            color: #dc2626;
+            border: 1px solid rgba(239, 68, 68, 0.35);
         }
 
-        /* Camera Stage & Viewfinder Overlay */
+        body[data-dark="true"] .valid-location {
+            color: #34d399;
+        }
+
+        body[data-dark="true"] .invalid-location {
+            color: #f87171;
+        }
+
+        /* ==========================================
+           Camera Stage, Viewfinder Guide & Flash
+           ========================================== */
+        .camera-hint {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
         .camera-stage {
             position: relative;
             width: 100%;
-            margin-top: 10px;
+            margin-top: 12px;
             border-radius: 14px;
             overflow: hidden;
+            background: #0f172a;
             display: none;
-            background: #000;
-            border: 2px solid rgba(13, 110, 253, 0.4);
+            border: 2px solid var(--card-border);
         }
 
         #cameraPreview {
             width: 100%;
-            max-height: 360px;
-            object-fit: cover;
             display: block;
+            max-height: 380px;
+            object-fit: cover;
         }
 
         .camera-viewfinder {
@@ -445,54 +518,51 @@
         }
 
         .face-guide-oval {
-            width: 165px;
-            height: 215px;
-            border: 2px dashed rgba(255, 255, 255, 0.78);
-            border-radius: 50%;
-            box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.22);
+            width: 175px;
+            height: 220px;
+            border: 2.5px dashed rgba(255, 255, 255, 0.85);
+            border-radius: 50% 50% 45% 45%;
+            box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.28);
         }
 
         .viewfinder-label {
             position: absolute;
-            bottom: 10px;
-            background: rgba(15, 23, 42, 0.68);
+            bottom: 12px;
+            background: rgba(15, 23, 42, 0.72);
             color: #ffffff;
-            font-size: 0.75rem;
-            padding: 3px 12px;
+            font-size: 0.78rem;
+            padding: 4px 12px;
             border-radius: 50px;
         }
 
-        .shutter-flash {
-            position: fixed;
+        .camera-flash {
+            position: absolute;
             inset: 0;
             background: #ffffff;
             opacity: 0;
             pointer-events: none;
-            z-index: 10000;
-            transition: opacity 0.22s ease-out;
+            transition: opacity 0.2s ease;
+        }
+
+        .camera-flash.active {
+            opacity: 0.9;
         }
 
         #capturedImage {
             width: 100%;
-            max-height: 360px;
-            object-fit: cover;
-            border: 2px solid #e2e8f0;
+            max-height: 380px;
+            object-fit: contain;
             border-radius: 14px;
-            margin-top: 10px;
+            border: 2px solid var(--success-color);
+            margin-top: 12px;
+            background: #0f172a;
             display: none;
-            background: #000;
         }
 
         .camera-buttons {
             display: none;
-            gap: 8px;
-            margin-top: 10px;
-        }
-
-        .camera-hint {
-            font-size: 0.78rem;
-            color: var(--text-muted);
-            margin-top: 6px;
+            gap: 10px;
+            margin-top: 12px;
         }
 
         /* ==========================================
@@ -503,13 +573,12 @@
             backdrop-filter: var(--card-backdrop);
             -webkit-backdrop-filter: var(--card-backdrop);
             border-radius: var(--radius-md);
-            padding: 18px 20px;
-            box-shadow: var(--shadow-sm);
+            padding: 18px;
             border: 2px solid var(--card-border);
-            height: 100%;
+            box-shadow: var(--shadow-sm);
             cursor: pointer;
             transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-            position: relative;
+            height: 100%;
         }
 
         .kpi-card:hover {
@@ -519,42 +588,42 @@
 
         .kpi-card.active-filter {
             border-color: var(--primary-color);
-            box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.18);
+            box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.2);
         }
 
         .kpi-icon {
             width: 48px;
             height: 48px;
-            border-radius: 14px;
+            border-radius: 13px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.45rem;
+            font-size: 1.4rem;
             flex-shrink: 0;
         }
 
         .kpi-value {
-            font-size: 2rem;
+            font-size: 1.8rem;
             font-weight: 700;
-            line-height: 1.1;
+            line-height: 1.15;
         }
 
         .panel-card {
             background: var(--card-bg);
             backdrop-filter: var(--card-backdrop);
             -webkit-backdrop-filter: var(--card-backdrop);
-            border-radius: var(--radius-md);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-lg);
             padding: 20px;
             box-shadow: var(--shadow-sm);
-            border: 1px solid var(--card-border);
             height: 100%;
         }
 
-        /* Interactive SVG Donut Chart */
+        /* Donut Chart */
         .donut-wrapper {
             position: relative;
-            width: 156px;
-            height: 156px;
+            width: 138px;
+            height: 138px;
             flex-shrink: 0;
         }
 
@@ -568,24 +637,36 @@
             pointer-events: none;
         }
 
-        .donut-segment {
-            transition: stroke-width 0.2s ease, opacity 0.2s ease;
+        .donut-legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
             cursor: pointer;
+            padding: 3px 6px;
+            border-radius: 8px;
+            transition: background 0.15s ease;
         }
 
-        .donut-segment:hover {
-            stroke-width: 17;
-            opacity: 0.9;
+        .donut-legend-item:hover {
+            background: rgba(148, 163, 184, 0.14);
         }
 
-        /* Colorful Initials Avatar & Live Pulse */
-        .staff-avatar {
+        .legend-dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        /* Avatars, Chips & Live Pulse */
+        .avatar-circle {
             width: 34px;
             height: 34px;
             border-radius: 50%;
             color: #ffffff;
             font-weight: 600;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -593,60 +674,70 @@
             box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
         }
 
-        .live-pulse-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background-color: #10b981;
-            display: inline-block;
-            box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
-            animation: livePulse 1.6s infinite;
+        .avatar-sm {
+            width: 24px;
+            height: 24px;
+            font-size: 0.68rem;
         }
 
-        @keyframes livePulse {
-            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-            70% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-        }
-
-        .status-pill {
+        .staff-chip {
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            padding: 4px 11px;
+            padding: 5px 11px 5px 6px;
             border-radius: 50px;
-            font-size: 0.79rem;
+            font-size: 0.82rem;
             font-weight: 500;
+            margin: 0 6px 8px 0;
+            border: 1px solid var(--card-border);
+            background: rgba(148, 163, 184, 0.1);
+            color: var(--text-main);
+        }
+
+        .live-pulse-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #10b981;
+            display: inline-block;
+            position: relative;
+            margin-right: 4px;
+        }
+
+        .live-pulse-dot::after {
+            content: "";
+            position: absolute;
+            inset: -3px;
+            border-radius: 50%;
+            border: 2px solid #10b981;
+            animation: livePulse 1.6s ease-out infinite;
+        }
+
+        @keyframes livePulse {
+            0% { transform: scale(0.8); opacity: 0.95; }
+            100% { transform: scale(1.9); opacity: 0; }
         }
 
         .shift-badge {
             font-size: 0.7rem;
+            font-weight: 500;
             padding: 2px 8px;
             border-radius: 50px;
-            font-weight: 500;
-            background: rgba(13, 110, 253, 0.1);
-            color: var(--primary-color);
+            display: inline-block;
         }
 
-        .name-chip {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 5px 12px;
-            border-radius: 50px;
-            font-size: 0.84rem;
-            font-weight: 500;
-            margin: 4px;
-        }
-
-        /* Mobile Card View for Attendance Records */
-        .staff-record-card {
+        .record-mobile-card {
             background: var(--card-bg);
             border: 1px solid var(--card-border);
-            border-radius: 14px;
+            border-radius: var(--radius-md);
             padding: 16px;
             box-shadow: var(--shadow-sm);
             height: 100%;
+            transition: transform 0.2s ease;
+        }
+
+        .record-mobile-card:hover {
+            transform: translateY(-2px);
         }
 
         /* ==========================================
@@ -655,141 +746,139 @@
         .loading-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(15, 23, 42, 0.58);
+            background: rgba(15, 23, 42, 0.65);
             backdrop-filter: blur(4px);
             display: none;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
             z-index: 9999;
+            color: #ffffff;
+            gap: 14px;
         }
 
-        .loading-box {
-            background: var(--card-bg);
-            color: var(--text-main);
-            padding: 24px 32px;
-            border-radius: 16px;
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+        .loading-spinner {
+            width: 52px;
+            height: 52px;
+            border: 5px solid rgba(255, 255, 255, 0.25);
+            border-top-color: #38bdf8;
+            border-radius: 50%;
+            animation: spinRotate 0.9s linear infinite;
         }
 
         .app-footer {
             text-align: center;
-            margin-top: 32px;
-            font-size: 0.8rem;
+            margin-top: 36px;
+            font-size: 0.78rem;
             color: var(--text-muted);
         }
 
-        @media (max-width: 768px) {
+        @media (max-width: 576px) {
             .form-card {
-                padding: 20px;
+                padding: 20px 16px;
             }
-            .nav-pills-custom {
-                width: 100%;
-                justify-content: space-between;
-                margin-top: 10px;
+            .thai-time {
+                font-size: 1.55rem;
+            }
+            .kpi-value {
+                font-size: 1.45rem;
             }
             .nav-pills-custom .nav-btn {
-                flex: 1;
-                justify-content: center;
-                padding: 7px 12px;
-                font-size: 0.85rem;
+                padding: 6px 12px;
+                font-size: 0.8rem;
             }
         }
     </style>
 </head>
-
-<!-- รองรับการเปิดหน้าเริ่มต้นจาก Google Apps Script (?page=dashboard) -->
-<body data-initial-page="<?= typeof initialPage !== 'undefined' ? initialPage : 'form' ?>" data-theme="ems" data-dark="false">
-
-    <!-- Camera Shutter Flash Overlay -->
-    <div class="shutter-flash" id="shutterFlash"></div>
+<body data-theme="ems" data-dark="false">
 
     <!-- Loading Overlay -->
     <div class="loading-overlay" id="loadingOverlay">
-        <div class="loading-box">
-            <div class="spinner-border text-primary" role="status"></div>
-            <div class="fw-medium" id="loadingText">กำลังประมวลผลข้อมูล...</div>
-        </div>
+        <div class="loading-spinner"></div>
+        <div id="loadingText" class="fw-medium">กำลังบันทึกข้อมูลและอัปโหลดภาพถ่าย...</div>
     </div>
 
-    <!-- ==========================================
-         แถบเมนูนำทางหลัก (Navigation Bar)
-         ========================================== -->
+    <!-- Top Navigation Bar -->
     <nav class="app-navbar">
         <div class="container">
             <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
-                <a href="javascript:void(0)" class="brand-title" onclick="switchPage('form')">
-                    <div class="brand-emblem">
-                        <i class="bi bi-shield-plus"></i>
-                    </div>
-                    <div>
-                        ระบบลงเวลาปฏิบัติงานออนไลน์
+                <!-- Brand Logo / Title -->
+                <a class="brand-title" onclick="switchPage('form')" role="button">
+                    <span class="brand-emblem">🚑</span>
+                    <span>
+                        ระบบลงเวลาปฏิบัติงาน
                         <span class="brand-subtitle">หน่วยกู้ชีพ อบต.พลับพลาไชย</span>
-                    </div>
+                    </span>
                 </a>
 
-                <div class="d-flex align-items-center gap-2 flex-wrap">
-                    <span class="demo-badge" id="demoModeBadge">
-                        <i class="bi bi-lightning-charge-fill"></i> โหมดตัวอย่าง (Preview)
-                    </span>
+                <!-- Main Navigation & Theme Controls -->
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    <div class="nav-pills-custom" role="tablist">
+                        <button type="button" class="nav-btn active" id="nav-form" onclick="switchPage('form')">
+                            <i class="bi bi-clock-history"></i> ลงเวลา
+                        </button>
+                        <button type="button" class="nav-btn" id="nav-dashboard" onclick="switchPage('dashboard')">
+                            <i class="bi bi-speedometer2"></i> Dashboard
+                        </button>
+                    </div>
 
-                    <!-- Theme & Night Shift Dark Mode Switchers -->
-                    <button type="button" class="theme-control-btn" id="themeToggleBtn" onclick="toggleVisualTheme()" title="สลับสไตล์ธีม EMS / Glassmorphism">
-                        <i class="bi bi-palette-fill"></i> <span id="themeToggleLabel">EMS</span>
+                    <button type="button" class="theme-control-btn" onclick="toggleVisualTheme()" title="สลับธีมสี EMS / Glassmorphism">
+                        <i class="bi bi-palette-fill"></i>
+                        <span id="themeToggleLabel">EMS</span>
                     </button>
-                    <button type="button" class="theme-control-btn" id="darkModeToggleBtn" onclick="toggleDarkMode()" title="สลับโหมดกลางวัน / โหมดเข้าเวรกลางคืน">
+
+                    <button type="button" class="theme-control-btn" onclick="toggleDarkMode()" title="สลับโหมดกลางวัน / โหมดกลางคืน">
                         <i class="bi bi-moon-stars-fill" id="darkModeIcon"></i>
                     </button>
 
-                    <div class="nav-pills-custom" role="tablist">
-                        <button type="button" class="nav-btn active" id="nav-form" onclick="switchPage('form')">
-                            <i class="bi bi-clock-history"></i> ลงเวลาปฏิบัติงาน
-                        </button>
-                        <button type="button" class="nav-btn" id="nav-dashboard" onclick="switchPage('dashboard')">
-                            <i class="bi bi-bar-chart-line-fill"></i> Dashboard ผู้บริหาร
-                        </button>
-                    </div>
+                    <span class="env-badge" id="envStatusBadge">
+                        <i class="bi bi-cloud-check-fill"></i>
+                        <span id="envStatusText">เชื่อมต่อ API</span>
+                    </span>
                 </div>
             </div>
         </div>
     </nav>
 
-    <main class="container mt-4">
+    <!-- Main Container -->
+    <main class="container py-4">
 
         <!-- ==========================================
-             เฟส 1 & 2: หน้าฟอร์มลงเวลาปฏิบัติงาน (Form)
+             เฟส 1 & 2: หน้าฟอร์มลงเวลาปฏิบัติงาน
              ========================================== -->
         <section id="view-form" class="page-view active">
-            <div style="max-width: 620px; margin: 0 auto;">
-                <!-- แสดงวันและเวลาปัจจุบัน (ภาษาไทย) -->
-                <div class="datetime-banner">
-                    <div class="thai-date" id="thaiDate">กำลังดึงข้อมูลวันเวลา...</div>
-                    <div class="thai-time" id="thaiTime">--:--:-- น.</div>
-                </div>
+            <!-- นาฬิกาและวันที่ภาษาไทย -->
+            <div class="datetime-banner">
+                <div class="thai-date" id="thaiDate">กำลังดึงข้อมูลวันเวลา...</div>
+                <div class="thai-time" id="thaiTime">--:--:-- น.</div>
             </div>
 
+            <!-- การ์ดฟอร์มลงเวลา -->
             <div class="form-card">
-                <!-- โลโก้หน่วยงาน -->
                 <div class="logo-container">
                     <img src="https://img2.pic.in.th/pic/3e8446fc07282ca7d.jpg"
-                         alt="Logo หน่วยกู้ชีพ อบต.พลับพลาไชย"
+                         alt="โลโก้หน่วยกู้ชีพ อบต.พลับพลาไชย"
                          class="logo-img"
-                         onerror="this.onerror=null;this.src='https://placehold.co/220x90/0d6efd/ffffff?text=EMS+Plubplachai';">
+                         onerror="this.onerror=null;this.src='https://placehold.co/200x100/0d6efd/ffffff?text=EMS+PLUBPLACHAI';">
                 </div>
 
                 <div class="text-center mb-4">
-                    <h4 class="fw-bold mb-1">บันทึกเวลาเข้า-ออกงาน</h4>
-                    <p class="text-muted small mb-0">กรุณาระบุชื่อ ตรวจสอบพิกัด GPS และถ่ายภาพยืนยันตัวตน</p>
+                    <h4 class="fw-bold mb-1">ระบบลงเวลาปฏิบัติงานออนไลน์</h4>
+                    <div class="text-muted small">หน่วยกู้ชีพ อบต.พลับพลาไชย</div>
                 </div>
 
                 <form id="locationForm" novalidate>
-                    <!-- ชื่อ-นามสกุล -->
+                    <!-- ชื่อ-นามสกุล (Dropdown List ดึงข้อมูลจาก Google Sheet) -->
                     <div class="mb-3">
-                        <label for="name" class="form-label fw-medium required-field">ชื่อ-นามสกุล</label>
-                        <input type="text" class="form-control form-control-lg" id="name" list="nameList" placeholder="พิมพ์หรือเลือกรายชื่อเจ้าหน้าที่..." autocomplete="off" required>
-                        <datalist id="nameList"></datalist>
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <label for="name" class="form-label fw-medium required-field mb-0">ชื่อ-นามสกุล</label>
+                            <button type="button" class="btn btn-sm btn-link text-decoration-none p-0" id="refreshNamesBtn" onclick="reloadStaffNames()" title="ดึงรายชื่อล่าสุดจาก Google Sheet">
+                                <i class="bi bi-arrow-clockwise" id="refreshNamesIcon"></i> รีเฟรชรายชื่อ
+                            </button>
+                        </div>
+                        <select class="form-select form-select-lg" id="name" required>
+                            <option value="">⏳ กำลังโหลดรายชื่อเจ้าหน้าที่...</option>
+                        </select>
                         <!-- ปุ่มเลือกรายชื่อด่วนที่เคยใช้งานบนเครื่องนี้ -->
                         <div id="recentNamesContainer" class="mt-2 flex-wrap align-items-center gap-1" style="display: none;"></div>
                     </div>
@@ -867,13 +956,14 @@
                         <!-- Native Camera Input (ไม่ติดข้อจำกัด Permissions Policy ของ iframe) -->
                         <input type="file" id="nativeCameraInput" accept="image/*" capture="user" style="display:none;" onchange="handleNativeCameraFile(event)">
 
-                        <!-- Live Camera Stage with Viewfinder Guide -->
+                        <!-- Live Camera Stage with Viewfinder Guide & Flash -->
                         <div class="camera-stage" id="cameraStage">
                             <video id="cameraPreview" autoplay playsinline muted></video>
                             <div class="camera-viewfinder">
                                 <div class="face-guide-oval"></div>
                                 <div class="viewfinder-label"><i class="bi bi-person-bounding-box me-1"></i> จัดใบหน้าให้อยู่ในกรอบ</div>
                             </div>
+                            <div class="camera-flash" id="cameraFlash"></div>
                         </div>
 
                         <img id="capturedImage" alt="ภาพถ่ายยืนยันตัวตน">
@@ -1094,6 +1184,7 @@
         const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbyrO_U9Deu_UWuYS01noiXyuAwKMBKJHkqWEpCghFBJpGqO_lCOx9f_NmvL_hHb-Ol4CA/exec';
         const IS_GAS_ENV = typeof google !== 'undefined' && google.script && google.script.run;
         const IS_MOCK_MODE = !IS_GAS_ENV && !GAS_API_URL;
+        const GAS_INITIAL_PAGE = "<?= typeof initialPage !== 'undefined' ? initialPage : '' ?>";
 
         let MAX_DISTANCE_METERS = 100;
         let TARGET_LATITUDE = 14.510033;
@@ -1122,7 +1213,12 @@
             'วันพฤหัสบดี', 'วันศุกร์', 'วันเสาร์'
         ];
 
-        // ฐานข้อมูลจำลองสำหรับโหมดตัวอย่าง (Preview)
+        const AVATAR_PALETTE = [
+            '#2563eb', '#0891b2', '#059669', '#d97706',
+            '#dc2626', '#7c3aed', '#db2777', '#4f46e5'
+        ];
+
+        // ฐานข้อมูลจำลองสำหรับโหมดตัวอย่าง (Preview / Offline)
         const MOCK_DB = {
             names: [
                 'นายสมชาย ใจดี (หัวหน้าชุด)',
@@ -1160,7 +1256,97 @@
         };
 
         // ------------------------------------------
-        // 2. Initialization & Appearance Controls
+        // 2. Utility & Helper Functions
+        // ------------------------------------------
+        function getTodayISO() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        function escapeHtml(text) {
+            return String(text || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function escapeAttr(text) {
+            return String(text || '')
+                .replace(/\\/g, '\\\\')
+                .replace(/'/g, "\\'")
+                .replace(/"/g, '&quot;')
+                .replace(/\n/g, ' ');
+        }
+
+        function getAvatarColor(name) {
+            let hash = 0;
+            const str = String(name || '');
+            for (let i = 0; i < str.length; i++) {
+                hash = str.charCodeAt(i) + ((hash << 5) - hash);
+            }
+            return AVATAR_PALETTE[Math.abs(hash) % AVATAR_PALETTE.length];
+        }
+
+        function getInitials(name) {
+            const cleaned = String(name || '')
+                .replace(/^(นาย|นางสาว|นาง|ว่าที่ ร\.ต\.|ร\.ต\.ต\.|ด\.ต\.|ส\.ต\.อ\.|จ\.ส\.ต\.)\s*/i, '')
+                .trim();
+            if (!cleaned) return '?';
+            const parts = cleaned.split(/\s+/);
+            if (parts.length >= 2) {
+                return (parts[0].charAt(0) + parts[1].charAt(0)).toUpperCase();
+            }
+            return cleaned.slice(0, 2).toUpperCase();
+        }
+
+        function getShiftBadges(record) {
+            const badges = [];
+            if (record.checkInTime) {
+                const hour = parseInt(record.checkInTime.split(':')[0], 10);
+                if (!isNaN(hour)) {
+                    if (hour >= 5 && hour < 12) {
+                        badges.push('<span class="shift-badge bg-info bg-opacity-10 text-info border border-info border-opacity-25">เวรเช้า</span>');
+                    } else if (hour >= 12 && hour < 18) {
+                        badges.push('<span class="shift-badge bg-warning bg-opacity-10 text-warning border border-warning border-opacity-25">เวรบ่าย</span>');
+                    } else {
+                        badges.push('<span class="shift-badge bg-secondary bg-opacity-10 text-secondary border border-secondary border-opacity-25">เวรดึก</span>');
+                    }
+                }
+            }
+            if (record.workTime) {
+                const match = record.workTime.match(/(\d+)\s*ชั่วโมง/);
+                if (match && parseInt(match[1], 10) >= 8) {
+                    badges.push('<span class="shift-badge bg-success bg-opacity-10 text-success border border-success border-opacity-25">ครบ 8 ชม.+</span>');
+                }
+            }
+            return badges.join(' ');
+        }
+
+        function normalizeDriveImageUrl(url) {
+            const raw = String(url || '').trim();
+            if (!raw) return { thumbUrl: '', viewUrl: '' };
+
+            const ucMatch = raw.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+            const fileMatch = raw.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+            const fileId = ucMatch ? ucMatch[1] : (fileMatch ? fileMatch[1] : '');
+
+            if (fileId && raw.includes('drive.google.com')) {
+                return {
+                    thumbUrl: `https://drive.google.com/thumbnail?id=${fileId}&sz=w1000`,
+                    viewUrl: `https://drive.google.com/file/d/${fileId}/view`
+                };
+            }
+
+            return { thumbUrl: raw, viewUrl: raw };
+        }
+
+        // ------------------------------------------
+        // 3. Appearance & Theme Controls
         // ------------------------------------------
         function initAppearance() {
             const savedTheme = localStorage.getItem(THEME_MODE_KEY) || 'ems';
@@ -1202,6 +1388,243 @@
             }
         }
 
+        function updateEnvBadge() {
+            const badge = document.getElementById('envStatusBadge');
+            const text = document.getElementById('envStatusText');
+            if (!badge || !text) return;
+
+            if (IS_GAS_ENV) {
+                badge.classList.remove('demo');
+                text.textContent = 'Google Apps Script';
+            } else if (GAS_API_URL) {
+                badge.classList.remove('demo');
+                text.textContent = 'เชื่อมต่อ Web App API';
+            } else {
+                badge.classList.add('demo');
+                text.textContent = 'โหมดตัวอย่าง (Preview)';
+            }
+        }
+
+        // ------------------------------------------
+        // 4. Page Navigation & Clock
+        // ------------------------------------------
+        function switchPage(page) {
+            const target = page === 'dashboard' ? 'dashboard' : 'form';
+
+            // ปิดกล้องอัตโนมัติเมื่อออกจากหน้าลงเวลา
+            if (target !== 'form') {
+                stopCamera();
+            }
+
+            document.querySelectorAll('.page-view').forEach(sec => sec.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+
+            const viewEl = document.getElementById(`view-${target}`);
+            const navEl = document.getElementById(`nav-${target}`);
+            if (viewEl) viewEl.classList.add('active');
+            if (navEl) navEl.classList.add('active');
+
+            if (target === 'dashboard') {
+                loadDashboardData();
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateThaiDateTime() {
+            const now = new Date();
+            const dayName = THAI_DAYS[now.getDay()];
+            const monthName = THAI_MONTHS[now.getMonth()];
+            const thaiYear = now.getFullYear() + 543;
+
+            const dateStr = `${dayName}ที่ ${now.getDate()} ${monthName} พ.ศ. ${thaiYear}`;
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            const timeStr = `${hours}:${minutes}:${seconds} น.`;
+
+            const dateEl = document.getElementById('thaiDate');
+            const timeEl = document.getElementById('thaiTime');
+            if (dateEl) dateEl.textContent = dateStr;
+            if (timeEl) timeEl.textContent = timeStr;
+        }
+
+        // ------------------------------------------
+        // 5. Server Bridge (GAS / Web App URL / Mock)
+        // ------------------------------------------
+        async function callServer(action, payload) {
+            // 1) โหมดรันใน Google Apps Script โดยตรง
+            if (IS_GAS_ENV) {
+                return new Promise((resolve, reject) => {
+                    const runner = google.script.run
+                        .withSuccessHandler(resolve)
+                        .withFailureHandler(err => reject(new Error(err && err.message ? err.message : 'เกิดข้อผิดพลาดในการเชื่อมต่อ Google Apps Script')));
+
+                    if (typeof payload !== 'undefined') {
+                        runner[action](payload);
+                    } else {
+                        runner[action]();
+                    }
+                });
+            }
+
+            // 2) โหมดเชื่อมต่อผ่าน Web App URL ภายนอก (JSON API)
+            if (GAS_API_URL) {
+                try {
+                    let response;
+                    if (action === 'getNames' || action === 'getConfigValues' || action === 'getDashboardSummary') {
+                        const params = new URLSearchParams({ action: action });
+                        if (action === 'getDashboardSummary' && payload) {
+                            params.set('date', payload);
+                        }
+                        response = await fetch(`${GAS_API_URL}?${params.toString()}`, {
+                            method: 'GET',
+                            redirect: 'follow'
+                        });
+                    } else {
+                        // ส่งเป็น text/plain เพื่อหลีกเลี่ยง CORS preflight ของ Apps Script
+                        response = await fetch(GAS_API_URL, {
+                            method: 'POST',
+                            redirect: 'follow',
+                            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                            body: JSON.stringify({ action: action, payload: payload })
+                        });
+                    }
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP Error ${response.status}`);
+                    }
+
+                    const rawText = await response.text();
+                    let json;
+                    try {
+                        json = JSON.parse(rawText);
+                    } catch (_) {
+                        throw new Error('เซิร์ฟเวอร์ตอบกลับไม่ใช่ข้อมูล JSON (กรุณาตรวจสอบการ Deploy เป็น New version และตั้งสิทธิ์เป็น Anyone)');
+                    }
+
+                    if (!json.ok) {
+                        throw new Error(json.error || 'ไม่สามารถดำเนินการได้');
+                    }
+
+                    return json.data;
+                } catch (err) {
+                    throw new Error(err.message || 'ไม่สามารถเชื่อมต่อ Web App API ได้');
+                }
+            }
+
+            // 3) โหมดตัวอย่าง (Mock Preview Mode)
+            return handleMockServer(action, payload);
+        }
+
+        function handleMockServer(action, payload) {
+            return new Promise((resolve, reject) => {
+                setTimeout(() => {
+                    try {
+                        if (action === 'getNames') {
+                            resolve([...MOCK_DB.names]);
+                            return;
+                        }
+                        if (action === 'getConfigValues') {
+                            resolve({
+                                maxDistance: 100,
+                                targetLatitude: 14.510033,
+                                targetLongitude: 99.915932
+                            });
+                            return;
+                        }
+                        if (action === 'uploadImage') {
+                            resolve('https://placehold.co/400x300/0d6efd/ffffff?text=Uploaded+Photo');
+                            return;
+                        }
+                        if (action === 'saveData') {
+                            const now = new Date();
+                            const timeStr = now.toTimeString().split(' ')[0];
+                            const today = getTodayISO();
+                            const existing = MOCK_DB.records.find(r => r.dateStr === today && r.name === payload.name);
+
+                            if (payload.checkType === 'เข้างาน') {
+                                if (existing && existing.hasIn && !existing.hasOut) {
+                                    reject(new Error(`คุณได้ลงเวลาเข้างานไปแล้วเมื่อ ${existing.checkInTime} น. กรุณาลงเวลาออกงานก่อน`));
+                                    return;
+                                }
+                                if (existing) {
+                                    existing.checkInTime = timeStr;
+                                    existing.hasIn = true;
+                                    existing.hasOut = false;
+                                    existing.checkInImage = payload.imageBase64 || 'https://placehold.co/400x300/0d6efd/ffffff?text=Check-In';
+                                } else {
+                                    MOCK_DB.records.push({
+                                        dateStr: today,
+                                        name: payload.name,
+                                        checkInTime: timeStr,
+                                        checkOutTime: '',
+                                        workTime: '',
+                                        checkInImage: payload.imageBase64 || 'https://placehold.co/400x300/0d6efd/ffffff?text=Check-In',
+                                        checkOutImage: '',
+                                        hasIn: true,
+                                        hasOut: false,
+                                        isOvernightOut: false
+                                    });
+                                }
+                                resolve({ message: 'บันทึกเข้างานเรียบร้อย', timestamp: timeStr, checkInTime: '', workTime: '' });
+                                return;
+                            }
+
+                            if (payload.checkType === 'ออกงาน') {
+                                if (!existing || !existing.hasIn) {
+                                    reject(new Error('คุณยังไม่ได้ลงชื่อเข้างานวันนี้'));
+                                    return;
+                                }
+                                if (existing.hasOut) {
+                                    reject(new Error('คุณได้ลงเวลาออกงานรอบล่าสุดไปแล้ว'));
+                                    return;
+                                }
+                                existing.checkOutTime = timeStr;
+                                existing.hasOut = true;
+                                existing.workTime = '8 ชั่วโมง 15 นาที 0 วินาที';
+                                existing.checkOutImage = payload.imageBase64 || 'https://placehold.co/400x300/dc3545/ffffff?text=Check-Out';
+                                resolve({
+                                    message: 'บันทึกออกงานเรียบร้อย',
+                                    timestamp: timeStr,
+                                    checkInTime: existing.checkInTime,
+                                    workTime: existing.workTime
+                                });
+                                return;
+                            }
+                        }
+                        if (action === 'getDashboardSummary') {
+                            const dateFilter = payload || getTodayISO();
+                            const dayRecords = MOCK_DB.records.filter(r => r.dateStr === dateFilter);
+                            const checkedInNames = dayRecords.filter(r => r.hasIn).map(r => r.name);
+                            const checkedOutNames = dayRecords.filter(r => r.hasOut).map(r => r.name);
+                            const activeNames = dayRecords.filter(r => r.hasIn || r.hasOut).map(r => r.name);
+                            const notCheckout = dayRecords.filter(r => r.hasIn && !r.hasOut).map(r => r.name);
+                            const absentList = MOCK_DB.names.filter(n => !activeNames.includes(n));
+
+                            resolve({
+                                dateStr: dateFilter,
+                                updatedAt: new Date().toTimeString().split(' ')[0],
+                                totalStaff: MOCK_DB.names.length,
+                                checkInCount: checkedInNames.length,
+                                checkOutCount: checkedOutNames.length,
+                                notCheckout: notCheckout,
+                                absentList: absentList,
+                                records: dayRecords
+                            });
+                            return;
+                        }
+                        reject(new Error('ไม่พบคำสั่ง: ' + action));
+                    } catch (e) {
+                        reject(e);
+                    }
+                }, 350);
+            });
+        }
+
+        // ------------------------------------------
+        // 6. Recent Name Chips & Staff Dropdown
+        // ------------------------------------------
         function renderRecentNameChips() {
             const container = document.getElementById('recentNamesContainer');
             if (!container) return;
@@ -1224,7 +1647,21 @@
         }
 
         function selectRecentName(name) {
-            document.getElementById('name').value = name;
+            const selectEl = document.getElementById('name');
+            if (!selectEl) return;
+
+            const hasOption = Array.from(selectEl.options).some(opt => opt.value === name);
+            if (hasOption) {
+                selectEl.value = name;
+            } else {
+                Swal.fire({
+                    icon: 'info',
+                    title: 'ไม่พบรายชื่อในรายการปัจจุบัน',
+                    text: `ไม่พบชื่อ "${name}" ในตัวเลือก กรุณากด "รีเฟรชรายชื่อ" หรือเลือกจากรายการที่มีอยู่`,
+                    timer: 2200,
+                    showConfirmButton: false
+                });
+            }
         }
 
         function saveRecentName(name) {
@@ -1235,349 +1672,163 @@
                 recent = [name, ...recent.filter(item => item !== name)].slice(0, 3);
                 localStorage.setItem(RECENT_NAMES_KEY, JSON.stringify(recent));
                 renderRecentNameChips();
-            } catch (_) {}
-        }
-
-        document.addEventListener('DOMContentLoaded', async () => {
-            initAppearance();
-            renderRecentNameChips();
-
-            // ตั้งค่ามุมมองการ์ดอัตโนมัติบนหน้าจอมือถือขนาดเล็ก
-            if (window.innerWidth < 640) {
-                setDashboardViewMode('card');
+            } catch (_) {
+                // ignore storage quota errors
             }
-
-            document.getElementById('currentYear').textContent = new Date().getFullYear() + 543;
-            document.getElementById('dashboardDateFilter').value = getTodayISO();
-
-            // เริ่มนาฬิกาเวลาไทยทันที
-            updateThaiDateTime();
-            setInterval(updateThaiDateTime, 1000);
-
-            if (IS_MOCK_MODE) {
-                document.getElementById('demoModeBadge').style.display = 'inline-flex';
-            }
-
-            // ตรวจสอบหน้าเริ่มต้นจาก URL parameter (?page=dashboard) หรือ data-initial-page
-            const urlParams = new URLSearchParams(window.location.search);
-            const paramPage = urlParams.get('page');
-            const bodyInitial = document.body.getAttribute('data-initial-page');
-            const initialPage = (paramPage === 'dashboard' || bodyInitial === 'dashboard') ? 'dashboard' : 'form';
-
-            switchPage(initialPage);
-
-            // โหลดรายชื่อเจ้าหน้าที่และค่าตั้งค่าพิกัดจาก Server
-            try {
-                const [names, config] = await Promise.all([
-                    callServer('getNames'),
-                    callServer('getConfigValues')
-                ]);
-
-                fillNameList(names || []);
-
-                if (config) {
-                    MAX_DISTANCE_METERS = Number(config.maxDistance) || 100;
-                    TARGET_LATITUDE = Number(config.targetLatitude) || 14.510033;
-                    TARGET_LONGITUDE = Number(config.targetLongitude) || 99.915932;
-                }
-            } catch (err) {
-                console.error('Initialization error:', err);
-                Swal.fire({
-                    icon: 'warning',
-                    title: 'ไม่สามารถเชื่อมต่อฐานข้อมูลได้',
-                    html: `<div class="small text-muted mb-2">${escapeHtml(err.message || 'การเชื่อมต่อ Web App API ขัดข้อง')}</div>
-                           กรุณาตรวจสอบว่าได้ตั้งค่า <b>SPREADSHEET_ID</b> และกด <b>Deploy (New version)</b> ใน Google Apps Script เรียบร้อยแล้ว`
-                });
-            }
-        });
-
-        // ------------------------------------------
-        // 3. Page Navigation
-        // ------------------------------------------
-        function switchPage(page) {
-            const target = page === 'dashboard' ? 'dashboard' : 'form';
-
-            document.querySelectorAll('.page-view').forEach(el => el.classList.remove('active'));
-            document.querySelectorAll('.nav-pills-custom .nav-btn').forEach(btn => btn.classList.remove('active'));
-
-            const viewEl = document.getElementById(`view-${target}`);
-            const navBtn = document.getElementById(`nav-${target}`);
-            if (viewEl) viewEl.classList.add('active');
-            if (navBtn) navBtn.classList.add('active');
-
-            if (target === 'dashboard') {
-                stopCameraStream();
-                loadDashboardData();
-            }
-        }
-
-        // ------------------------------------------
-        // 4. Server / API Communication Bridge
-        // ------------------------------------------
-        function callServer(action, payload) {
-            if (IS_GAS_ENV) {
-                return new Promise((resolve, reject) => {
-                    const runner = google.script.run
-                        .withSuccessHandler(resolve)
-                        .withFailureHandler(reject);
-
-                    if (payload !== undefined) {
-                        runner[action](payload);
-                    } else {
-                        runner[action]();
-                    }
-                });
-            }
-
-            if (GAS_API_URL) {
-                const isGetAction = action === 'getNames' || action === 'getConfigValues' || action === 'getDashboardSummary';
-
-                if (isGetAction) {
-                    const url = new URL(GAS_API_URL);
-                    url.searchParams.set('action', action);
-                    if (action === 'getDashboardSummary' && payload) {
-                        url.searchParams.set('date', payload);
-                    }
-
-                    return fetch(url.toString(), { method: 'GET' })
-                        .then(res => {
-                            if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                            return res.json();
-                        })
-                        .then(json => {
-                            if (!json.ok) throw new Error(json.error || 'เกิดข้อผิดพลาดจาก API');
-                            return json.data;
-                        });
-                }
-
-                // ใช้ text/plain เพื่อหลีกเลี่ยง CORS Preflight (OPTIONS) บน Google Apps Script
-                return fetch(GAS_API_URL, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({ action, payload })
-                })
-                    .then(res => {
-                        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                        return res.json();
-                    })
-                    .then(json => {
-                        if (!json.ok) throw new Error(json.error || 'เกิดข้อผิดพลาดจาก API');
-                        return json.data;
-                    });
-            }
-
-            // โหมดตัวอย่าง (Preview) เมื่อไม่มีทั้ง GAS และ GAS_API_URL
-            return new Promise((resolve, reject) => {
-                setTimeout(() => {
-                    try {
-                        resolve(handleMockRequest(action, payload));
-                    } catch (err) {
-                        reject(err);
-                    }
-                }, 250);
-            });
-        }
-
-        // ------------------------------------------
-        // 5. Thai Clock & Helper Functions
-        // ------------------------------------------
-        function updateThaiDateTime() {
-            const now = new Date();
-            const dayName = THAI_DAYS[now.getDay()];
-            const monthName = THAI_MONTHS[now.getMonth()];
-            const thaiYear = now.getFullYear() + 543;
-
-            const hours = String(now.getHours()).padStart(2, '0');
-            const minutes = String(now.getMinutes()).padStart(2, '0');
-            const seconds = String(now.getSeconds()).padStart(2, '0');
-
-            const dateEl = document.getElementById('thaiDate');
-            const timeEl = document.getElementById('thaiTime');
-            if (dateEl) dateEl.textContent = `${dayName}ที่ ${now.getDate()} ${monthName} พ.ศ. ${thaiYear}`;
-            if (timeEl) timeEl.textContent = `${hours}:${minutes}:${seconds} น.`;
-        }
-
-        function getTodayISO() {
-            const now = new Date();
-            const y = now.getFullYear();
-            const m = String(now.getMonth() + 1).padStart(2, '0');
-            const d = String(now.getDate()).padStart(2, '0');
-            return `${y}-${m}-${d}`;
         }
 
         function fillNameList(names) {
-            validStaffNames = Array.isArray(names) ? names.filter(Boolean) : [];
-            const datalist = document.getElementById('nameList');
-            if (!datalist) return;
-
-            datalist.innerHTML = validStaffNames
-                .map(name => `<option value="${escapeAttr(name)}"></option>`)
-                .join('');
-        }
-
-        // ------------------------------------------
-        // 6. Mock Backend Handler (Preview Mode)
-        // ------------------------------------------
-        function handleMockRequest(action, payload) {
-            if (action === 'getNames') {
-                return MOCK_DB.names;
-            }
-            if (action === 'getConfigValues') {
-                return {
-                    maxDistance: 100,
-                    targetLatitude: 14.510033,
-                    targetLongitude: 99.915932
-                };
-            }
-            if (action === 'saveData') {
-                const today = getTodayISO();
-                const nowTime = new Date().toTimeString().slice(0, 8);
-                let existing = MOCK_DB.records.find(r => r.dateStr === today && r.name === payload.name);
-
-                if (payload.checkType === 'เข้างาน') {
-                    if (existing && existing.hasIn && !existing.hasOut) {
-                        throw new Error(`คุณได้ลงเวลาเข้างานไปแล้วเมื่อ ${existing.checkInTime} น.`);
-                    }
-                    if (!existing) {
-                        MOCK_DB.records.push({
-                            dateStr: today,
-                            name: payload.name,
-                            checkInTime: nowTime,
-                            checkOutTime: '',
-                            workTime: '',
-                            checkInImage: payload.imageBase64 ? `data:image/jpeg;base64,${payload.imageBase64}` : '',
-                            checkOutImage: '',
-                            hasIn: true,
-                            hasOut: false,
-                            isOvernightOut: false
-                        });
-                    }
-                    return { message: 'บันทึกเข้างานเรียบร้อย', timestamp: nowTime };
-                } else {
-                    if (!existing || !existing.hasIn || existing.hasOut) {
-                        throw new Error('ไม่พบประวัติการเข้างานที่ยังไม่ได้ลงเวลาออก');
-                    }
-                    existing.checkOutTime = nowTime;
-                    existing.workTime = '8 ชั่วโมง 15 นาที 00 วินาที';
-                    existing.checkOutImage = payload.imageBase64 ? `data:image/jpeg;base64,${payload.imageBase64}` : '';
-                    existing.hasOut = true;
-                    return {
-                        message: 'บันทึกออกงานเรียบร้อย',
-                        timestamp: nowTime,
-                        checkInTime: existing.checkInTime,
-                        workTime: existing.workTime
-                    };
+            const uniqueList = [];
+            (Array.isArray(names) ? names : []).forEach(n => {
+                const cleaned = String(n || '').trim();
+                if (cleaned && !uniqueList.includes(cleaned)) {
+                    uniqueList.push(cleaned);
                 }
-            }
-            if (action === 'getDashboardSummary') {
-                const dateStr = payload || getTodayISO();
-                const records = MOCK_DB.records.filter(r => r.dateStr === dateStr);
-                const checkedInNames = records.filter(r => r.hasIn).map(r => r.name);
-                const checkedOutNames = records.filter(r => r.hasOut).map(r => r.name);
-                const activeNames = records.filter(r => r.hasIn || r.hasOut).map(r => r.name);
-                const notCheckout = records.filter(r => r.hasIn && !r.hasOut).map(r => r.name);
-                const absentList = MOCK_DB.names.filter(n => !activeNames.includes(n));
+            });
 
-                return {
-                    dateStr,
-                    updatedAt: new Date().toTimeString().slice(0, 8),
-                    totalStaff: MOCK_DB.names.length,
-                    checkInCount: checkedInNames.length,
-                    checkOutCount: checkedOutNames.length,
-                    notCheckout,
-                    absentList,
-                    records
-                };
-            }
-            return null;
-        }
+            validStaffNames = uniqueList;
+            const selectEl = document.getElementById('name');
+            if (!selectEl) return;
 
-        // ------------------------------------------
-        // 7. GPS & Distance Calculation
-        // ------------------------------------------
-        function getLocation() {
-            if (!navigator.geolocation) {
-                Swal.fire('ไม่รองรับ GPS', 'อุปกรณ์ของคุณไม่รองรับการดึงพิกัด', 'error');
+            const previousValue = selectEl.value;
+
+            if (validStaffNames.length === 0) {
+                selectEl.innerHTML = '<option value="">-- ไม่พบรายชื่อเจ้าหน้าที่ใน Sheet --</option>';
                 return;
             }
 
+            const defaultOption = `<option value="">-- กรุณาเลือกชื่อ-นามสกุล (${validStaffNames.length} รายชื่อ) --</option>`;
+            const optionsHtml = validStaffNames
+                .map(name => `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`)
+                .join('');
+
+            selectEl.innerHTML = defaultOption + optionsHtml;
+
+            if (previousValue && validStaffNames.includes(previousValue)) {
+                selectEl.value = previousValue;
+            }
+        }
+
+        async function reloadStaffNames() {
+            const selectEl = document.getElementById('name');
+            const refreshBtn = document.getElementById('refreshNamesBtn');
+            const refreshIcon = document.getElementById('refreshNamesIcon');
+
+            if (refreshBtn) refreshBtn.disabled = true;
+            if (refreshIcon) refreshIcon.classList.add('spin-icon');
+            if (selectEl && !selectEl.value) {
+                selectEl.innerHTML = '<option value="">⏳ กำลังโหลดรายชื่อเจ้าหน้าที่...</option>';
+            }
+
+            try {
+                const names = await callServer('getNames');
+                fillNameList(names || []);
+                Swal.fire({
+                    toast: true,
+                    position: 'top-end',
+                    icon: 'success',
+                    title: `อัปเดตรายชื่อแล้ว (${validStaffNames.length} คน)`,
+                    showConfirmButton: false,
+                    timer: 1600
+                });
+            } catch (err) {
+                console.error('Error reloading names:', err);
+                if (selectEl && !selectEl.value) {
+                    selectEl.innerHTML = '<option value="">-- โหลดรายชื่อไม่สำเร็จ (กดรีเฟรชอีกครั้ง) --</option>';
+                }
+                Swal.fire('ไม่สามารถโหลดรายชื่อได้', err.message || 'กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ต', 'error');
+            } finally {
+                if (refreshBtn) refreshBtn.disabled = false;
+                if (refreshIcon) refreshIcon.classList.remove('spin-icon');
+            }
+        }
+
+        // ------------------------------------------
+        // 7. GPS Geolocation & Distance Meter
+        // ------------------------------------------
+        function getLocation() {
             const radarBox = document.getElementById('gpsRadarBox');
             if (radarBox) radarBox.style.display = 'flex';
 
-            Swal.fire({
-                title: 'กำลังตรวจสอบพิกัด...',
-                text: 'กรุณารอสักครู่',
-                allowOutsideClick: false,
-                didOpen: () => Swal.showLoading()
-            });
+            if (!navigator.geolocation) {
+                if (radarBox) radarBox.style.display = 'none';
+                Swal.fire('ไม่รองรับ GPS', 'เบราว์เซอร์ของคุณไม่รองรับการดึงพิกัดตำแหน่ง', 'error');
+                return;
+            }
 
             navigator.geolocation.getCurrentPosition(
                 (position) => {
                     if (radarBox) radarBox.style.display = 'none';
-                    applyLocationCoordinates(
-                        position.coords.latitude,
-                        position.coords.longitude
-                    );
-                    Swal.fire('สำเร็จ', 'ดึงพิกัดปัจจุบันเรียบร้อยแล้ว', 'success');
+                    const lat = Number(position.coords.latitude.toFixed(8));
+                    const lng = Number(position.coords.longitude.toFixed(8));
+                    applyLocationResult(lat, lng);
+                    Swal.fire({
+                        toast: true,
+                        position: 'top-end',
+                        icon: 'success',
+                        title: 'ดึงพิกัด GPS สำเร็จ',
+                        showConfirmButton: false,
+                        timer: 1600
+                    });
                 },
-                (err) => {
+                (error) => {
                     if (radarBox) radarBox.style.display = 'none';
-                    if (IS_MOCK_MODE) {
-                        applyLocationCoordinates(TARGET_LATITUDE, TARGET_LONGITUDE);
-                        Swal.fire({
-                            icon: 'info',
-                            title: 'ใช้พิกัดจำลอง (โหมด Preview)',
-                            text: 'จำลองพิกัดในพื้นที่ที่อนุญาตเพื่อให้คุณทดสอบระบบต่อได้'
-                        });
-                        return;
+                    let errMsg = 'ไม่สามารถดึงพิกัดได้ กรุณาเปิด GPS และอนุญาตการเข้าถึงตำแหน่ง';
+                    if (error.code === error.PERMISSION_DENIED) {
+                        errMsg = 'คุณไม่อนุญาตการเข้าถึงตำแหน่ง กรุณาเปิดสิทธิ์ Location ในการตั้งค่าเบราว์เซอร์';
+                    } else if (error.code === error.TIMEOUT) {
+                        errMsg = 'สัญญาณ GPS ล่าช้า กรุณาลองกดดึงพิกัดอีกครั้งในพื้นที่โล่ง';
                     }
-                    const reason = err && err.code === 1
-                        ? 'เบราว์เซอร์หรือหน้าเว็บนี้ไม่อนุญาตสิทธิ์ GPS กรุณาเปิดผ่าน Chrome/Safari โดยตรงและอนุญาตตำแหน่ง'
-                        : 'ไม่สามารถดึงพิกัดได้ กรุณาเปิด GPS แล้วลองใหม่อีกครั้ง';
-                    Swal.fire('เกิดข้อผิดพลาด', reason, 'error');
+                    Swal.fire('ดึงพิกัดไม่สำเร็จ', errMsg, 'error');
                 },
-                { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+                {
+                    enableHighAccuracy: true,
+                    timeout: 12000,
+                    maximumAge: 0
+                }
             );
         }
 
-        function applyLocationCoordinates(lat, lng) {
-            const latFixed = Number(lat).toFixed(6);
-            const lngFixed = Number(lng).toFixed(6);
-
-            document.getElementById('latitude').value = latFixed;
-            document.getElementById('longitude').value = lngFixed;
-            document.getElementById('yourLocation').value = `${latFixed}, ${lngFixed}`;
+        function applyLocationResult(lat, lng) {
+            document.getElementById('latitude').value = lat;
+            document.getElementById('longitude').value = lng;
+            document.getElementById('yourLocation').value = `${lat}, ${lng}`;
 
             const distance = calculateDistance(lat, lng, TARGET_LATITUDE, TARGET_LONGITUDE);
             document.getElementById('distance').value = `${distance.toFixed(2)} เมตร`;
 
-            // อัปเดตแถบวัดระยะห่าง GPS
-            const meterBox = document.getElementById('distanceMeterBox');
-            const meterFill = document.getElementById('distanceBarFill');
-            const meterMaxLabel = document.getElementById('distanceMeterMaxLabel');
-            if (meterBox && meterFill && meterMaxLabel) {
-                meterBox.style.display = 'block';
-                meterMaxLabel.textContent = `รัศมีอนุญาต ${MAX_DISTANCE_METERS} ม.`;
-                const ratio = Math.min(100, Math.round((distance / Math.max(1, MAX_DISTANCE_METERS)) * 100));
-                meterFill.style.width = `${Math.max(8, ratio)}%`;
-                if (distance > MAX_DISTANCE_METERS) {
-                    meterFill.style.backgroundColor = '#ef4444';
-                } else if (ratio >= 75) {
-                    meterFill.style.backgroundColor = '#f59e0b';
-                } else {
-                    meterFill.style.backgroundColor = '#10b981';
-                }
-            }
+            updateDistanceMeter(distance);
 
             const statusEl = document.getElementById('locationStatus');
             statusEl.style.display = 'block';
-
             if (distance <= MAX_DISTANCE_METERS) {
                 statusEl.innerHTML = `<i class="bi bi-check-circle-fill me-1"></i> คุณอยู่ในพื้นที่ที่อนุญาต (ไม่เกิน ${MAX_DISTANCE_METERS} เมตร)`;
                 statusEl.className = 'location-status valid-location';
             } else {
-                statusEl.innerHTML = `<i class="bi bi-x-circle-fill me-1"></i> คุณอยู่นอกเขตพื้นที่ที่อนุญาต (ห่างเกิน ${MAX_DISTANCE_METERS} เมตร)`;
+                statusEl.innerHTML = `<i class="bi bi-exclamation-triangle-fill me-1"></i> คุณอยู่นอกเขตพื้นที่ที่อนุญาต (เกินรัศมี ${MAX_DISTANCE_METERS} เมตร)`;
                 statusEl.className = 'location-status invalid-location';
+            }
+        }
+
+        function updateDistanceMeter(distance) {
+            const box = document.getElementById('distanceMeterBox');
+            const fill = document.getElementById('distanceBarFill');
+            const maxLabel = document.getElementById('distanceMeterMaxLabel');
+            if (!box || !fill) return;
+
+            box.style.display = 'block';
+            if (maxLabel) maxLabel.textContent = `รัศมีอนุญาต ${MAX_DISTANCE_METERS} ม.`;
+
+            const ratio = MAX_DISTANCE_METERS > 0 ? (distance / MAX_DISTANCE_METERS) * 100 : 100;
+            const clampedPct = Math.min(100, Math.max(4, ratio));
+            fill.style.width = `${clampedPct}%`;
+
+            if (distance <= MAX_DISTANCE_METERS * 0.65) {
+                fill.style.backgroundColor = '#10b981';
+            } else if (distance <= MAX_DISTANCE_METERS) {
+                fill.style.backgroundColor = '#f59e0b';
+            } else {
+                fill.style.backgroundColor = '#ef4444';
             }
         }
 
@@ -1586,22 +1837,87 @@
             const toRad = deg => deg * (Math.PI / 180);
             const dLat = toRad(lat2 - lat1);
             const dLon = toRad(lon2 - lon1);
-            const a = Math.sin(dLat / 2) ** 2 +
+            const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
                       Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
-                      Math.sin(dLon / 2) ** 2;
+                      Math.sin(dLon / 2) * Math.sin(dLon / 2);
             const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
             return R * c;
         }
 
         // ------------------------------------------
-        // 8. Camera Capture (Live Camera + Native Camera Fallback)
+        // 8. Camera System (Live Camera + Native Fallback)
         // ------------------------------------------
+        async function openCamera() {
+            lastCameraMode = 'live';
+            stopCamera();
+
+            const stage = document.getElementById('cameraStage');
+            const video = document.getElementById('cameraPreview');
+            const buttons = document.getElementById('cameraButtons');
+            const captureBtn = document.getElementById('captureBtn');
+            const switchBtn = document.getElementById('switchCameraBtn');
+            const capturedImage = document.getElementById('capturedImage');
+
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                promptNativeCameraFallback('เบราว์เซอร์หรือสภาพแวดล้อมนี้ไม่รองรับการเปิดกล้องสด');
+                return;
+            }
+
+            try {
+                try {
+                    cameraStream = await navigator.mediaDevices.getUserMedia({
+                        video: {
+                            facingMode: { ideal: currentFacingMode },
+                            width: { ideal: 1280 },
+                            height: { ideal: 720 }
+                        },
+                        audio: false
+                    });
+                } catch (_) {
+                    cameraStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+                }
+
+                video.srcObject = cameraStream;
+                stage.style.display = 'block';
+                capturedImage.style.display = 'none';
+                buttons.style.display = 'flex';
+                if (captureBtn) captureBtn.style.display = 'inline-block';
+                if (switchBtn) switchBtn.style.display = 'inline-block';
+                await video.play();
+            } catch (error) {
+                console.warn('Live camera unavailable:', error);
+                stopCamera();
+                const reason = (error && error.name === 'NotAllowedError')
+                    ? 'เบราว์เซอร์หรือหน้าต่างนี้ไม่อนุญาตสิทธิ์เปิดกล้องสด (Permissions Policy / Permission Denied)'
+                    : 'ไม่สามารถเชื่อมต่อกล้องสดได้ในขณะนี้';
+                promptNativeCameraFallback(reason);
+            }
+        }
+
+        function promptNativeCameraFallback(reasonText) {
+            Swal.fire({
+                icon: 'info',
+                title: 'แนะนำใช้ "กล้องเครื่อง / แนบรูป"',
+                html: `<div class="small text-muted mb-2">${escapeHtml(reasonText)}</div>
+                       คุณสามารถกดปุ่มด้านล่างเพื่อเปิดกล้องของเครื่องถ่ายภาพยืนยันตัวตนได้ทันทีครับ`,
+                showCancelButton: true,
+                confirmButtonText: '<i class="bi bi-camera-fill me-1"></i> เปิดกล้องเครื่องทันที',
+                cancelButtonText: 'ปิด'
+            }).then(result => {
+                if (result.isConfirmed) {
+                    openNativeCamera();
+                }
+            });
+        }
+
         function openNativeCamera() {
             lastCameraMode = 'native';
-            stopCameraStream();
-            const fileInput = document.getElementById('nativeCameraInput');
-            fileInput.value = ''; // รีเซ็ตเพื่อให้ถ่ายภาพซ้ำได้
-            fileInput.click();
+            stopCamera();
+            const input = document.getElementById('nativeCameraInput');
+            if (input) {
+                input.value = '';
+                input.click();
+            }
         }
 
         function handleNativeCameraFile(event) {
@@ -1609,195 +1925,111 @@
             if (!file) return;
 
             if (!file.type.startsWith('image/')) {
-                Swal.fire('ไฟล์ไม่ถูกต้อง', 'กรุณาถ่ายภาพหรือเลือกไฟล์รูปภาพเท่านั้น', 'warning');
+                Swal.fire('ไฟล์ไม่ถูกต้อง', 'กรุณาเลือกหรือถ่ายไฟล์รูปภาพเท่านั้น', 'warning');
                 return;
             }
 
-            showLoading('กำลังปรับขนาดภาพถ่าย...');
             const reader = new FileReader();
-            reader.onload = function(e) {
+            reader.onload = function (e) {
                 const img = new Image();
-                img.onload = function() {
+                img.onload = function () {
                     const canvas = document.getElementById('canvas');
                     canvas.width = img.width;
                     canvas.height = img.height;
                     canvas.getContext('2d').drawImage(img, 0, 0);
 
                     const resizedDataUrl = resizeImage(canvas, 800, 600);
-                    const capturedImage = document.getElementById('capturedImage');
-                    capturedImage.src = resizedDataUrl;
-                    capturedImage.style.display = 'block';
-                    document.getElementById('imageData').value = resizedDataUrl;
-                    document.getElementById('cameraButtons').style.display = 'flex';
-                    document.getElementById('captureBtn').style.display = 'none';
-
-                    hideLoading();
-                    Swal.fire({ icon: 'success', title: 'แนบภาพถ่ายสำเร็จ', timer: 1200, showConfirmButton: false });
+                    applyCapturedImage(resizedDataUrl);
                 };
-                img.onerror = function() {
-                    hideLoading();
-                    Swal.fire('เกิดข้อผิดพลาด', 'ไม่สามารถอ่านไฟล์ภาพนี้ได้ กรุณาลองใหม่', 'error');
+                img.onerror = function () {
+                    Swal.fire('ข้อผิดพลาด', 'ไม่สามารถอ่านไฟล์ภาพที่เลือกได้ กรุณาลองใหม่อีกครั้ง', 'error');
                 };
                 img.src = e.target.result;
-            };
-            reader.onerror = function() {
-                hideLoading();
-                Swal.fire('เกิดข้อผิดพลาด', 'ไม่สามารถโหลดภาพจากอุปกรณ์ได้', 'error');
             };
             reader.readAsDataURL(file);
         }
 
-        async function openCamera() {
-            const video = document.getElementById('cameraPreview');
-            const cameraStage = document.getElementById('cameraStage');
-            const cameraButtons = document.getElementById('cameraButtons');
-            const switchBtn = document.getElementById('switchCameraBtn');
-            const capturedImage = document.getElementById('capturedImage');
-
-            lastCameraMode = 'live';
-            stopCameraStream();
-
-            // ตรวจสอบว่าสภาพแวดล้อมรองรับ getUserMedia หรือไม่
-            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-                await promptNativeCameraFallback('เบราว์เซอร์นี้ไม่รองรับการเปิดกล้องสดบนหน้าเว็บ');
-                return;
-            }
-
-            try {
-                try {
-                    cameraStream = await navigator.mediaDevices.getUserMedia({
-                        video: { facingMode: currentFacingMode },
-                        audio: false
-                    });
-                } catch (firstErr) {
-                    if (firstErr && (firstErr.name === 'NotAllowedError' || firstErr.name === 'SecurityError')) {
-                        throw firstErr;
-                    }
-                    cameraStream = await navigator.mediaDevices.getUserMedia({
-                        video: true,
-                        audio: false
-                    });
-                }
-
-                video.srcObject = cameraStream;
-                if (cameraStage) cameraStage.style.display = 'block';
-                cameraButtons.style.display = 'flex';
-                document.getElementById('captureBtn').style.display = '';
-                switchBtn.style.display = 'inline-block';
-                capturedImage.style.display = 'none';
-                await video.play();
-            } catch (error) {
-                console.warn('Live camera unavailable, offering native camera fallback:', error);
-
-                let reasonMsg = 'หน้าเว็บนี้ถูกจำกัดสิทธิ์การเปิดกล้องสด (Permissions Policy) หรือยังไม่ได้อนุญาตกล้อง';
-                if (error && error.name === 'NotFoundError') {
-                    reasonMsg = 'ไม่พบอุปกรณ์กล้องบนเครื่องนี้';
-                }
-
-                await promptNativeCameraFallback(reasonMsg);
-            }
-        }
-
-        async function promptNativeCameraFallback(reasonMsg) {
-            const result = await Swal.fire({
-                icon: 'info',
-                title: 'ใช้กล้องเครื่องแทนกล้องสด',
-                html: `<div class="small text-muted mb-2">${escapeHtml(reasonMsg)}</div>
-                       คุณสามารถกดปุ่มด้านล่างเพื่อเปิด <b>กล้องของเครื่อง / เลือกรูปถ่าย</b> แทนได้ทันทีครับ`,
-                showCancelButton: true,
-                confirmButtonText: '<i class="bi bi-camera-fill me-1"></i> เปิดกล้องเครื่อง / แนบรูป',
-                cancelButtonText: 'ยกเลิก',
-                confirmButtonColor: '#0d6efd'
-            });
-
-            if (result.isConfirmed) {
-                openNativeCamera();
-            }
-        }
-
-        function toggleCameraFacing() {
+        async function toggleCameraFacing() {
             currentFacingMode = currentFacingMode === 'user' ? 'environment' : 'user';
-            openCamera();
-        }
-
-        function stopCameraStream() {
-            if (cameraStream) {
-                cameraStream.getTracks().forEach(track => track.stop());
-                cameraStream = null;
-            }
-            const video = document.getElementById('cameraPreview');
-            const cameraStage = document.getElementById('cameraStage');
-            const switchBtn = document.getElementById('switchCameraBtn');
-            if (video) {
-                video.srcObject = null;
-            }
-            if (cameraStage) {
-                cameraStage.style.display = 'none';
-            }
-            if (switchBtn) {
-                switchBtn.style.display = 'none';
-            }
-        }
-
-        function triggerShutterFlash() {
-            const flash = document.getElementById('shutterFlash');
-            if (!flash) return;
-            flash.style.opacity = '0.85';
-            setTimeout(() => {
-                flash.style.opacity = '0';
-            }, 140);
+            await openCamera();
         }
 
         function captureImage() {
             const video = document.getElementById('cameraPreview');
             const canvas = document.getElementById('canvas');
-            const imageData = document.getElementById('imageData');
-            const capturedImage = document.getElementById('capturedImage');
+            const flash = document.getElementById('cameraFlash');
 
-            if (video.readyState >= 2 && video.videoWidth > 0) {
-                triggerShutterFlash();
-                canvas.width = video.videoWidth;
-                canvas.height = video.videoHeight;
-                canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
-
-                const resizedDataUrl = resizeImage(canvas, 800, 600);
-                capturedImage.src = resizedDataUrl;
-                capturedImage.style.display = 'block';
-                imageData.value = resizedDataUrl;
-
-                // ซ่อนปุ่มถ่ายภาพหลังถ่ายเสร็จ เหลือเฉพาะปุ่มถ่ายใหม่เพื่อป้องกันการกดซ้ำ
-                document.getElementById('captureBtn').style.display = 'none';
-
-                stopCameraStream();
-                Swal.fire({ icon: 'success', title: 'ถ่ายภาพสำเร็จ', timer: 1200, showConfirmButton: false });
-            } else {
-                Swal.fire('กรุณารอสักครู่', 'ภาพจากกล้องยังไม่พร้อม กรุณากดถ่ายอีกครั้ง', 'warning');
+            if (!cameraStream || video.readyState < 2 || video.videoWidth === 0) {
+                Swal.fire('กล้องยังไม่พร้อม', 'กรุณารอสักครู่ให้ภาพกล้องแสดงผลก่อนกดถ่ายภาพ', 'warning');
+                return;
             }
+
+            // เอฟเฟกต์แฟลชชัตเตอร์
+            if (flash) {
+                flash.classList.add('active');
+                setTimeout(() => flash.classList.remove('active'), 160);
+            }
+
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+
+            const resizedDataUrl = resizeImage(canvas, 800, 600);
+            stopCamera();
+            applyCapturedImage(resizedDataUrl);
+        }
+
+        function applyCapturedImage(dataUrl) {
+            const capturedImage = document.getElementById('capturedImage');
+            const imageData = document.getElementById('imageData');
+            const buttons = document.getElementById('cameraButtons');
+            const captureBtn = document.getElementById('captureBtn');
+
+            capturedImage.src = dataUrl;
+            capturedImage.style.display = 'block';
+            imageData.value = dataUrl;
+
+            // ซ่อนปุ่ม "ถ่ายภาพ / ใช้ภาพนี้" หลังถ่ายเสร็จ เพื่อป้องกันการกดซ้ำ
+            if (buttons) buttons.style.display = 'flex';
+            if (captureBtn) captureBtn.style.display = 'none';
+
+            Swal.fire({
+                toast: true,
+                position: 'top-end',
+                icon: 'success',
+                title: 'บันทึกภาพถ่ายเรียบร้อยแล้ว',
+                showConfirmButton: false,
+                timer: 1500
+            });
         }
 
         function resizeImage(sourceCanvas, maxWidth, maxHeight) {
             let width = sourceCanvas.width;
             let height = sourceCanvas.height;
 
-            if (width > height && width > maxWidth) {
-                height = Math.round(height * (maxWidth / width));
-                width = maxWidth;
-            } else if (height >= width && height > maxHeight) {
-                width = Math.round(width * (maxHeight / height));
-                height = maxHeight;
+            if (width > height) {
+                if (width > maxWidth) {
+                    height = Math.round(height * (maxWidth / width));
+                    width = maxWidth;
+                }
+            } else {
+                if (height > maxHeight) {
+                    width = Math.round(width * (maxHeight / height));
+                    height = maxHeight;
+                }
             }
 
             const resizedCanvas = document.createElement('canvas');
             resizedCanvas.width = width;
             resizedCanvas.height = height;
             resizedCanvas.getContext('2d').drawImage(sourceCanvas, 0, 0, width, height);
-
-            return resizedCanvas.toDataURL('image/jpeg', 0.72);
+            return resizedCanvas.toDataURL('image/jpeg', 0.75);
         }
 
         function retakeImage() {
             document.getElementById('imageData').value = '';
             document.getElementById('capturedImage').style.display = 'none';
+
             if (lastCameraMode === 'native') {
                 openNativeCamera();
             } else {
@@ -1805,18 +2037,50 @@
             }
         }
 
+        function stopCamera() {
+            if (cameraStream) {
+                cameraStream.getTracks().forEach(track => track.stop());
+                cameraStream = null;
+            }
+            const video = document.getElementById('cameraPreview');
+            const stage = document.getElementById('cameraStage');
+            const switchBtn = document.getElementById('switchCameraBtn');
+            if (video) video.srcObject = null;
+            if (stage) stage.style.display = 'none';
+            if (switchBtn) switchBtn.style.display = 'none';
+        }
+
         // ------------------------------------------
-        // 9. Form Submission (Phase 1 & 2)
+        // 9. Form Submission & Loading Overlay
         // ------------------------------------------
-        function showLoading(text = 'กำลังประมวลผลข้อมูล...') {
-            document.getElementById('loadingText').textContent = text;
-            document.getElementById('loadingOverlay').style.display = 'flex';
-            document.getElementById('submitButton').disabled = true;
+        function showLoading(text) {
+            const overlay = document.getElementById('loadingOverlay');
+            const label = document.getElementById('loadingText');
+            const submitBtn = document.getElementById('submitButton');
+            if (label) label.textContent = text || 'กำลังบันทึกข้อมูลและอัปโหลดภาพถ่าย...';
+            if (overlay) overlay.style.display = 'flex';
+            if (submitBtn) submitBtn.disabled = true;
         }
 
         function hideLoading() {
-            document.getElementById('loadingOverlay').style.display = 'none';
-            document.getElementById('submitButton').disabled = false;
+            const overlay = document.getElementById('loadingOverlay');
+            const submitBtn = document.getElementById('submitButton');
+            if (overlay) overlay.style.display = 'none';
+            if (submitBtn) submitBtn.disabled = false;
+        }
+
+        function resetAttendanceForm() {
+            document.getElementById('locationForm').reset();
+            document.getElementById('latitude').value = '';
+            document.getElementById('longitude').value = '';
+            document.getElementById('yourLocation').value = '';
+            document.getElementById('distance').value = '';
+            document.getElementById('imageData').value = '';
+            document.getElementById('capturedImage').style.display = 'none';
+            document.getElementById('cameraButtons').style.display = 'none';
+            document.getElementById('locationStatus').style.display = 'none';
+            document.getElementById('distanceMeterBox').style.display = 'none';
+            stopCamera();
         }
 
         document.getElementById('locationForm').addEventListener('submit', async (event) => {
@@ -1828,143 +2092,158 @@
             const longitude = parseFloat(document.getElementById('longitude').value);
             const imageData = document.getElementById('imageData').value;
 
-            if (!name) return Swal.fire('ข้อมูลไม่ครบ', 'กรุณากรอกหรือเลือกชื่อ-นามสกุล', 'warning');
+            if (!name) return Swal.fire('ข้อมูลไม่ครบ', 'กรุณาเลือกชื่อ-นามสกุลจากรายการ', 'warning');
             if (validStaffNames.length > 0 && !validStaffNames.includes(name)) {
-                return Swal.fire('ไม่พบรายชื่อในระบบ', 'กรุณาเลือกรายชื่อเจ้าหน้าที่จากรายการที่ระบบแนะนำให้ถูกต้อง', 'warning');
+                return Swal.fire('ไม่พบรายชื่อในระบบ', 'กรุณาเลือกรายชื่อเจ้าหน้าที่จาก Dropdown List ให้ถูกต้อง', 'warning');
             }
             if (!checkType) return Swal.fire('ข้อมูลไม่ครบ', 'กรุณาเลือกประเภทการลงเวลา', 'warning');
-            if (isNaN(latitude) || isNaN(longitude)) return Swal.fire('ข้อมูลไม่ครบ', 'กรุณากดดึงพิกัด GPS ก่อนบันทึก', 'warning');
-            if (!imageData) return Swal.fire('ข้อมูลไม่ครบ', 'กรุณาถ่ายภาพยืนยันตัวตนก่อนบันทึก', 'warning');
+            if (isNaN(latitude) || isNaN(longitude)) {
+                return Swal.fire('ยังไม่ได้ดึงพิกัด', 'กรุณากดปุ่ม "ดึงพิกัดอัตโนมัติ" ก่อนบันทึกเวลา', 'warning');
+            }
+            if (!imageData) {
+                return Swal.fire('ยังไม่มีภาพถ่าย', 'กรุณาถ่ายภาพยืนยันตัวตนก่อนบันทึกเวลา', 'warning');
+            }
 
             const distance = calculateDistance(latitude, longitude, TARGET_LATITUDE, TARGET_LONGITUDE);
             if (distance > MAX_DISTANCE_METERS) {
-                return Swal.fire('อยู่นอกพื้นที่', `คุณอยู่ห่างจากจุดที่กำหนดเกิน ${MAX_DISTANCE_METERS} เมตร`, 'error');
+                return Swal.fire(
+                    'อยู่นอกเขตพื้นที่อนุญาต',
+                    `คุณอยู่ห่างจากจุดเป้าหมาย ${distance.toFixed(1)} เมตร (กำหนดไม่เกิน ${MAX_DISTANCE_METERS} เมตร)`,
+                    'error'
+                );
             }
 
+            showLoading('กำลังตรวจสอบสิทธิ์และบันทึกเวลาปฏิบัติงาน...');
+
             try {
-                // ส่งภาพถ่ายไปพร้อมข้อมูลการลงเวลา เพื่อให้ Server ตรวจสิทธิ์ให้ผ่านก่อนจึงอัปโหลดรูป (ป้องกันไฟล์ขยะ)
-                showLoading('กำลังตรวจสอบสิทธิ์ อัปโหลดภาพ และบันทึกข้อมูล...');
-                const base64Payload = imageData.includes(',') ? imageData.split(',')[1] : imageData;
+                // ส่ง imageBase64 ไปกับ saveData เพื่อให้ Server ตรวจสิทธิ์ทั้งหมดก่อนอัปโหลดรูป (ป้องกันไฟล์ขยะใน Drive)
                 const result = await callServer('saveData', {
-                    name,
-                    checkType,
-                    latitude,
-                    longitude,
-                    imageBase64: base64Payload
+                    name: name,
+                    checkType: checkType,
+                    latitude: latitude,
+                    longitude: longitude,
+                    imageBase64: imageData.indexOf(',') !== -1 ? imageData.split(',')[1] : imageData
                 });
 
-                hideLoading();
                 saveRecentName(name);
 
                 if (checkType === 'เข้างาน') {
-                    await Swal.fire({
+                    Swal.fire({
                         icon: 'success',
-                        title: 'บันทึกเข้างานสำเร็จ',
+                        title: 'บันทึกเข้างานสำเร็จ!',
                         html: `เจ้าหน้าที่: <strong>${escapeHtml(name)}</strong><br>
-                               เวลาเข้างาน: <strong>${result.timestamp} น.</strong><br>
-                               <span class="text-muted small">ส่งแจ้งเตือนไปยัง Telegram เรียบร้อยแล้ว</span>`
+                               เวลาเข้างาน: <strong>${escapeHtml(result.timestamp)} น.</strong><br>
+                               <small class="text-muted">ส่งแจ้งเตือนเข้า Telegram เรียบร้อยแล้ว</small>`
                     });
                 } else {
-                    await Swal.fire({
+                    Swal.fire({
                         icon: 'success',
-                        title: 'บันทึกออกงานสำเร็จ',
+                        title: 'บันทึกออกงานสำเร็จ!',
                         html: `เจ้าหน้าที่: <strong>${escapeHtml(name)}</strong><br>
-                               เวลาเข้างาน: <strong>${result.checkInTime} น.</strong><br>
-                               เวลาออกงาน: <strong>${result.timestamp} น.</strong><br>
-                               ระยะเวลาทำงาน: <strong class="text-primary">${result.workTime}</strong>`
+                               เวลาเข้างาน: <strong>${escapeHtml(result.checkInTime || '-')} น.</strong><br>
+                               เวลาออกงาน: <strong>${escapeHtml(result.timestamp)} น.</strong><br>
+                               ระยะเวลาปฏิบัติงาน: <strong class="text-success">${escapeHtml(result.workTime || '-')}</strong>`
                     });
                 }
 
-                // รีเซ็ตฟอร์มทั้งหมดให้พร้อมสำหรับการลงเวลาครั้งถัดไป
-                document.getElementById('locationForm').reset();
-                document.getElementById('latitude').value = '';
-                document.getElementById('longitude').value = '';
-                document.getElementById('yourLocation').value = '';
-                document.getElementById('distance').value = '';
-                document.getElementById('imageData').value = '';
-                document.getElementById('capturedImage').style.display = 'none';
-                document.getElementById('cameraButtons').style.display = 'none';
-                document.getElementById('captureBtn').style.display = '';
-                document.getElementById('locationStatus').style.display = 'none';
-                const meterBox = document.getElementById('distanceMeterBox');
-                if (meterBox) meterBox.style.display = 'none';
-                stopCameraStream();
-
+                resetAttendanceForm();
             } catch (error) {
+                Swal.fire('ไม่สามารถบันทึกได้', error.message || 'เกิดข้อผิดพลาดในการบันทึกข้อมูล', 'error');
+            } finally {
                 hideLoading();
-                Swal.fire('เกิดข้อผิดพลาด', error.message || 'ไม่สามารถบันทึกข้อมูลได้', 'error');
             }
         });
 
         // ------------------------------------------
-        // 10. Executive Dashboard Logic (Phase 3)
+        // 10. Phase 3: Executive Dashboard Functions
         // ------------------------------------------
         async function loadDashboardData() {
-            const dateStr = document.getElementById('dashboardDateFilter').value || getTodayISO();
+            const dateInput = document.getElementById('dashboardDateFilter');
+            const selectedDate = dateInput && dateInput.value ? dateInput.value : getTodayISO();
             const tbody = document.getElementById('attendanceTableBody');
+            const cardsWrapper = document.getElementById('attendanceCardsWrapper');
 
-            tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted py-4"><div class="spinner-border spinner-border-sm me-2"></div>กำลังโหลดข้อมูล...</td></tr>';
+            if (tbody) {
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted py-4"><span class="spinner-border spinner-border-sm me-2"></span>กำลังโหลดข้อมูลจากฐานข้อมูล...</td></tr>';
+            }
+            if (cardsWrapper) {
+                cardsWrapper.innerHTML = '<div class="col-12 text-center text-muted py-4"><span class="spinner-border spinner-border-sm me-2"></span>กำลังโหลดข้อมูล...</div>';
+            }
 
             try {
-                const data = await callServer('getDashboardSummary', dateStr);
-                latestDashboardData = data;
-                renderDashboard(data);
-            } catch (err) {
-                tbody.innerHTML = `<tr><td colspan="6" class="text-center text-danger py-4">เกิดข้อผิดพลาดในการโหลดข้อมูล: ${escapeHtml(err.message || '')}</td></tr>`;
+                const summary = await callServer('getDashboardSummary', selectedDate);
+                latestDashboardData = summary;
+                renderDashboard(summary);
+            } catch (error) {
+                console.error('Dashboard load error:', error);
+                if (tbody) {
+                    tbody.innerHTML = `<tr><td colspan="6" class="text-center text-danger py-4">ไม่สามารถโหลดข้อมูลได้: ${escapeHtml(error.message)}</td></tr>`;
+                }
+                Swal.fire('โหลด Dashboard ไม่สำเร็จ', error.message || 'กรุณาตรวจสอบการเชื่อมต่อฐานข้อมูล', 'error');
             }
-        }
-
-        function renderDashboard(data) {
-            document.getElementById('dashLastUpdated').textContent = `${data.updatedAt || '-'} น.`;
-            animateCountUp('inCount', data.checkInCount ?? 0);
-            animateCountUp('outCount', data.checkOutCount ?? 0);
-            animateCountUp('notOutCount', (data.notCheckout || []).length);
-            animateCountUp('absentCount', (data.absentList || []).length);
-
-            renderDonutChart(data);
-
-            // แสดงรายชื่อที่ยังไม่ลงเวลาออก
-            const notOutEl = document.getElementById('notOutList');
-            if (!data.notCheckout || data.notCheckout.length === 0) {
-                notOutEl.innerHTML = '<span class="text-success small"><i class="bi bi-check-circle-fill me-1"></i>ลงเวลาออกครบถ้วนแล้ว</span>';
-            } else {
-                notOutEl.innerHTML = data.notCheckout
-                    .map(n => `<span class="name-chip bg-warning bg-opacity-10 text-dark border border-warning"><span class="live-pulse-dot"></span>${escapeHtml(n)}</span>`)
-                    .join('');
-            }
-
-            // แสดงรายชื่อที่ยังไม่มาลงเวลาเข้างาน
-            const absentEl = document.getElementById('absentList');
-            if (!data.absentList || data.absentList.length === 0) {
-                absentEl.innerHTML = '<span class="text-success small"><i class="bi bi-check-circle-fill me-1"></i>มาปฏิบัติงานครบทุกคน</span>';
-            } else {
-                absentEl.innerHTML = data.absentList
-                    .map(n => `<span class="name-chip bg-danger bg-opacity-10 text-danger border border-danger-subtle">${escapeHtml(n)}</span>`)
-                    .join('');
-            }
-
-            // แสดงตารางรายละเอียด (รองรับคำค้นหาและตัวกรองที่เลือกค้างไว้)
-            filterAttendanceTable();
         }
 
         function animateCountUp(elementId, targetValue) {
             const el = document.getElementById(elementId);
             if (!el) return;
-            const end = Number(targetValue) || 0;
+            const target = Math.max(0, Number(targetValue) || 0);
             const duration = 450;
             const startTime = performance.now();
 
             function step(now) {
                 const progress = Math.min(1, (now - startTime) / duration);
-                const eased = 1 - Math.pow(1 - progress, 3);
-                el.textContent = Math.round(eased * end);
+                el.textContent = Math.round(target * progress);
                 if (progress < 1) {
                     requestAnimationFrame(step);
                 } else {
-                    el.textContent = end;
+                    el.textContent = target;
                 }
             }
             requestAnimationFrame(step);
+        }
+
+        function renderDashboard(data) {
+            const notCheckout = Array.isArray(data.notCheckout) ? data.notCheckout : [];
+            const absentList = Array.isArray(data.absentList) ? data.absentList : [];
+
+            document.getElementById('dashLastUpdated').textContent = data.updatedAt || '-';
+
+            animateCountUp('inCount', data.checkInCount || 0);
+            animateCountUp('outCount', data.checkOutCount || 0);
+            animateCountUp('notOutCount', notCheckout.length);
+            animateCountUp('absentCount', absentList.length);
+
+            renderDonutChart(data);
+
+            // รายชื่อยังไม่ลงเวลาออก
+            const notOutEl = document.getElementById('notOutList');
+            if (notCheckout.length === 0) {
+                notOutEl.innerHTML = '<span class="text-success small fw-medium"><i class="bi bi-check-circle-fill me-1"></i>ลงเวลาออกครบถ้วนทุกคนแล้ว</span>';
+            } else {
+                notOutEl.innerHTML = notCheckout.map(n => `
+                    <span class="staff-chip">
+                        <span class="avatar-circle avatar-sm" style="background:${getAvatarColor(n)}">${escapeHtml(getInitials(n))}</span>
+                        <span class="live-pulse-dot" title="กำลังปฏิบัติงาน"></span>
+                        ${escapeHtml(n)}
+                    </span>
+                `).join('');
+            }
+
+            // รายชื่อยังไม่มาลงเวลา
+            const absentEl = document.getElementById('absentList');
+            if (absentList.length === 0) {
+                absentEl.innerHTML = '<span class="text-success small fw-medium"><i class="bi bi-check-circle-fill me-1"></i>มาปฏิบัติงานครบทุกคน</span>';
+            } else {
+                absentEl.innerHTML = absentList.map(n => `
+                    <span class="staff-chip">
+                        <span class="avatar-circle avatar-sm" style="background:${getAvatarColor(n)}">${escapeHtml(getInitials(n))}</span>
+                        ${escapeHtml(n)}
+                    </span>
+                `).join('');
+            }
+
+            updateKpiFilterUI();
+            renderAttendanceRecords();
         }
 
         function renderDonutChart(data) {
@@ -1972,261 +2251,285 @@
             const legendEl = document.getElementById('donutLegendContainer');
             if (!chartEl || !legendEl) return;
 
-            const outCount = Number(data.checkOutCount) || 0;
-            const onDutyCount = (data.notCheckout || []).length;
-            const absentCount = (data.absentList || []).length;
-            const total = Math.max(1, outCount + onDutyCount + absentCount);
-            const presentTotal = Number(data.checkInCount) || 0;
-            const ratePct = data.totalStaff > 0 ? Math.round((presentTotal / data.totalStaff) * 100) : 0;
+            const onDuty = (data.notCheckout || []).length;
+            const checkedOut = (data.records || []).filter(r => r.hasOut).length;
+            const absent = (data.absentList || []).length;
+            const total = Math.max(1, onDuty + checkedOut + absent);
+            const attendancePct = data.totalStaff > 0
+                ? Math.round(((data.checkInCount || 0) / data.totalStaff) * 100)
+                : (data.checkInCount > 0 ? 100 : 0);
+
+            const radius = 52;
+            const circumference = 2 * Math.PI * radius;
 
             const segments = [
-                { label: 'ออกเวรแล้ว', count: outCount, color: '#10b981', filter: 'out' },
-                { label: 'กำลังปฏิบัติงาน', count: onDutyCount, color: '#f59e0b', filter: 'notOut' },
-                { label: 'ยังไม่มาลงเวลา', count: absentCount, color: '#ef4444', filter: 'absent' }
+                { key: 'out', label: 'ออกเวรแล้ว', count: checkedOut, color: '#10b981' },
+                { key: 'notOut', label: 'ปฏิบัติงานอยู่', count: onDuty, color: '#f59e0b' },
+                { key: 'absent', label: 'ยังไม่ลงเวลา', count: absent, color: '#ef4444' }
             ];
 
-            const radius = 56;
-            const circumference = 2 * Math.PI * radius;
-            let cumulativeOffset = 0;
-
+            let offset = 0;
             const circlesSvg = segments.map(seg => {
-                const dashLen = (seg.count / total) * circumference;
-                const dashOffset = -cumulativeOffset;
-                cumulativeOffset += dashLen;
-                if (seg.count === 0) return '';
-                return `<circle class="donut-segment" cx="78" cy="78" r="${radius}" fill="transparent"
-                    stroke="${seg.color}" stroke-width="14"
-                    stroke-dasharray="${dashLen} ${circumference}"
-                    stroke-dashoffset="${dashOffset}"
-                    transform="rotate(-90 78 78)"
-                    onclick="setDashboardFilter('${seg.filter}')">
+                const len = (seg.count / total) * circumference;
+                const svg = `<circle cx="69" cy="69" r="${radius}" fill="transparent"
+                    stroke="${seg.color}" stroke-width="18"
+                    stroke-dasharray="${len} ${circumference - len}"
+                    stroke-dashoffset="${-offset}"
+                    style="cursor:pointer; transition: stroke-dasharray 0.5s ease;"
+                    onclick="setDashboardFilter('${seg.key}')">
                     <title>${seg.label}: ${seg.count} คน</title>
                 </circle>`;
+                offset += len;
+                return svg;
             }).join('');
 
             chartEl.innerHTML = `
-                <svg width="156" height="156" viewBox="0 0 156 156">
-                    <circle cx="78" cy="78" r="${radius}" fill="transparent" stroke="rgba(148,163,184,0.2)" stroke-width="14"></circle>
+                <svg width="138" height="138" viewBox="0 0 138 138" style="transform: rotate(-90deg);">
+                    <circle cx="69" cy="69" r="${radius}" fill="transparent" stroke="rgba(148,163,184,0.2)" stroke-width="18"></circle>
                     ${circlesSvg}
                 </svg>
                 <div class="donut-center-text">
-                    <div class="fw-bold fs-4 lh-1">${ratePct}%</div>
-                    <div class="text-muted" style="font-size: 0.72rem;">มาปฏิบัติงาน</div>
+                    <div class="fw-bold fs-4 text-primary">${attendancePct}%</div>
+                    <div class="text-muted" style="font-size: 0.68rem;">มาปฏิบัติงาน</div>
                 </div>
             `;
 
             legendEl.innerHTML = segments.map(seg => `
-                <div class="d-flex align-items-center gap-2 mb-2" style="cursor: pointer;" onclick="setDashboardFilter('${seg.filter}')">
-                    <span style="width: 10px; height: 10px; border-radius: 50%; background: ${seg.color}; display: inline-block;"></span>
+                <div class="donut-legend-item" onclick="setDashboardFilter('${seg.key}')">
+                    <span class="legend-dot" style="background:${seg.color}"></span>
                     <span class="text-muted">${seg.label}:</span>
-                    <strong class="ms-auto">${seg.count}</strong>
+                    <strong class="ms-auto">${seg.count} คน</strong>
                 </div>
             `).join('');
         }
 
         function setDashboardFilter(filterKey) {
-            activeKpiFilter = (activeKpiFilter === filterKey) ? 'all' : filterKey;
+            if (activeKpiFilter === filterKey) {
+                activeKpiFilter = 'all';
+            } else {
+                activeKpiFilter = filterKey;
+            }
+            updateKpiFilterUI();
+            renderAttendanceRecords();
+        }
 
-            ['in', 'out', 'notOut', 'absent'].forEach(key => {
-                const card = document.getElementById(`kpi-card-${key}`);
+        function updateKpiFilterUI() {
+            const keys = ['in', 'out', 'notOut', 'absent'];
+            keys.forEach(k => {
+                const card = document.getElementById(`kpi-card-${k}`);
                 if (card) {
-                    card.classList.toggle('active-filter', activeKpiFilter === key);
+                    card.classList.toggle('active-filter', activeKpiFilter === k);
                 }
             });
 
-            const filterLabels = {
-                in: 'มาปฏิบัติงานทั้งหมด',
+            const badge = document.getElementById('activeFilterBadge');
+            if (!badge) return;
+
+            const labels = {
+                in: 'มาปฏิบัติงาน',
                 out: 'ลงเวลาออกแล้ว',
                 notOut: 'ยังไม่ลงเวลาออก',
                 absent: 'ยังไม่มาลงเวลา'
             };
 
-            const badge = document.getElementById('activeFilterBadge');
-            if (badge) {
-                if (activeKpiFilter === 'all') {
-                    badge.style.display = 'none';
-                } else {
-                    badge.textContent = `ตัวกรอง: ${filterLabels[activeKpiFilter]} ×`;
-                    badge.style.display = 'inline-block';
-                }
+            if (activeKpiFilter === 'all') {
+                badge.style.display = 'none';
+            } else {
+                badge.style.display = 'inline-block';
+                badge.textContent = `ตัวกรอง: ${labels[activeKpiFilter]} ×`;
             }
-
-            if (activeKpiFilter === 'absent') {
-                const absentPanel = document.getElementById('absentPanelCard');
-                if (absentPanel) absentPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            }
-
-            filterAttendanceTable();
         }
 
         function setDashboardViewMode(mode) {
             dashboardViewMode = mode === 'card' ? 'card' : 'table';
-            const tableWrap = document.getElementById('attendanceTableWrapper');
-            const cardsWrap = document.getElementById('attendanceCardsWrapper');
             const tableBtn = document.getElementById('viewModeTableBtn');
             const cardBtn = document.getElementById('viewModeCardBtn');
+            const tableWrapper = document.getElementById('attendanceTableWrapper');
+            const cardsWrapper = document.getElementById('attendanceCardsWrapper');
 
-            if (tableWrap) tableWrap.style.display = dashboardViewMode === 'table' ? 'block' : 'none';
-            if (cardsWrap) cardsWrap.style.display = dashboardViewMode === 'card' ? 'flex' : 'none';
+            if (dashboardViewMode === 'card') {
+                tableBtn.className = 'btn btn-outline-primary';
+                cardBtn.className = 'btn btn-primary';
+                tableWrapper.style.display = 'none';
+                cardsWrapper.style.display = 'flex';
+            } else {
+                tableBtn.className = 'btn btn-primary';
+                cardBtn.className = 'btn btn-outline-primary';
+                tableWrapper.style.display = 'block';
+                cardsWrapper.style.display = 'none';
+            }
 
-            if (tableBtn && cardBtn) {
-                tableBtn.className = dashboardViewMode === 'table' ? 'btn btn-primary' : 'btn btn-outline-primary';
-                cardBtn.className = dashboardViewMode === 'card' ? 'btn btn-primary' : 'btn btn-outline-primary';
-            }
-        }
-
-        function getAvatarBadgeHtml(name) {
-            const palette = ['#0d6efd', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899', '#06b6d4', '#f97316'];
-            const clean = String(name || '').replace(/^(นางสาว|ว่าที่\s*ร\.ต\.|นาย|นาง|น\.ส\.)\s*/g, '').trim();
-            const initial = clean ? clean.charAt(0) : '?';
-            let hash = 0;
-            for (let i = 0; i < clean.length; i++) {
-                hash = clean.charCodeAt(i) + ((hash << 5) - hash);
-            }
-            const color = palette[Math.abs(hash) % palette.length];
-            return `<span class="staff-avatar" style="background:${color};">${escapeHtml(initial)}</span>`;
-        }
-
-        function getShiftBadgesHtml(record) {
-            const badges = [];
-            if (record.checkInTime) {
-                const hour = parseInt(record.checkInTime.split(':')[0], 10);
-                if (!isNaN(hour)) {
-                    if (hour >= 5 && hour < 12) badges.push('<span class="shift-badge">เวรเช้า</span>');
-                    else if (hour >= 12 && hour < 18) badges.push('<span class="shift-badge">เวรบ่าย</span>');
-                    else badges.push('<span class="shift-badge">เวรดึก</span>');
-                }
-            }
-            if (record.workTime) {
-                const hrMatch = record.workTime.match(/^(\d+)\s*ชั่วโมง/);
-                if (hrMatch && parseInt(hrMatch[1], 10) >= 8) {
-                    badges.push('<span class="shift-badge" style="background:rgba(16,185,129,0.12);color:#10b981;">ครบ 8 ชม.+</span>');
-                }
-            }
-            return badges.join(' ');
+            renderAttendanceRecords();
         }
 
         function filterAttendanceTable() {
-            const tbody = document.getElementById('attendanceTableBody');
-            const cardsWrap = document.getElementById('attendanceCardsWrapper');
-            if (!latestDashboardData) return;
+            renderAttendanceRecords();
+        }
 
-            const keyword = (document.getElementById('tableSearchInput').value || '').trim().toLowerCase();
-            let list = latestDashboardData.records || [];
+        function getFilteredAttendanceItems() {
+            if (!latestDashboardData) return [];
 
-            if (activeKpiFilter === 'in') {
-                list = list.filter(r => r.hasIn);
-            } else if (activeKpiFilter === 'out') {
-                list = list.filter(r => r.hasOut);
-            } else if (activeKpiFilter === 'notOut') {
-                list = list.filter(r => r.hasIn && !r.hasOut);
-            } else if (activeKpiFilter === 'absent') {
-                list = (latestDashboardData.absentList || []).map(name => ({
-                    name,
+            const search = (document.getElementById('tableSearchInput')?.value || '').trim().toLowerCase();
+            let items = [];
+
+            if (activeKpiFilter === 'absent') {
+                items = (latestDashboardData.absentList || []).map(name => ({
+                    name: name,
                     checkInTime: '',
                     checkOutTime: '',
                     workTime: '',
+                    checkInImage: '',
+                    checkOutImage: '',
                     hasIn: false,
                     hasOut: false,
-                    isAbsentRow: true
+                    isOvernightOut: false,
+                    isAbsentPlaceholder: true
                 }));
+            } else {
+                items = [...(latestDashboardData.records || [])];
+                if (activeKpiFilter === 'in') {
+                    items = items.filter(r => r.hasIn);
+                } else if (activeKpiFilter === 'out') {
+                    items = items.filter(r => r.hasOut);
+                } else if (activeKpiFilter === 'notOut') {
+                    items = items.filter(r => r.hasIn && !r.hasOut);
+                }
             }
 
-            const filtered = keyword
-                ? list.filter(r => (r.name || '').toLowerCase().includes(keyword))
-                : list;
-
-            document.getElementById('recordCountBadge').textContent = `${filtered.length} รายการ`;
-
-            if (filtered.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted py-4">ไม่พบข้อมูลการลงเวลาที่ตรงกับเงื่อนไข</td></tr>';
-                if (cardsWrap) {
-                    cardsWrap.innerHTML = '<div class="col-12 text-center text-muted py-4">ไม่พบข้อมูลการลงเวลาที่ตรงกับเงื่อนไข</div>';
-                }
-                return;
+            if (search) {
+                items = items.filter(r => String(r.name || '').toLowerCase().includes(search));
             }
 
-            tbody.innerHTML = filtered.map(r => {
-                let statusBadge = '<span class="status-pill bg-warning bg-opacity-10 text-warning"><span class="live-pulse-dot"></span> ปฏิบัติงานอยู่</span>';
-                if (r.isAbsentRow) {
-                    statusBadge = '<span class="status-pill bg-danger bg-opacity-10 text-danger"><i class="bi bi-person-x-fill"></i> ยังไม่มาลงเวลา</span>';
-                } else if (r.isOvernightOut || (!r.hasIn && r.hasOut)) {
-                    statusBadge = '<span class="status-pill bg-info bg-opacity-10 text-info"><i class="bi bi-moon-stars-fill"></i> ออกเวรข้ามคืน</span>';
-                } else if (r.hasOut) {
-                    statusBadge = '<span class="status-pill bg-success bg-opacity-10 text-success"><i class="bi bi-check-circle-fill"></i> ครบถ้วน</span>';
-                }
+            return items;
+        }
 
-                const inPhotoBtn = r.checkInImage
-                    ? `<button type="button" class="btn btn-sm btn-outline-primary me-1" onclick="previewPhoto('${escapeAttr(r.name)} (เข้างาน)', '${escapeAttr(r.checkInImage)}')"><i class="bi bi-image"></i> เข้า</button>`
-                    : '';
-                const outPhotoBtn = r.checkOutImage
-                    ? `<button type="button" class="btn btn-sm btn-outline-danger" onclick="previewPhoto('${escapeAttr(r.name)} (ออกงาน)', '${escapeAttr(r.checkOutImage)}')"><i class="bi bi-image"></i> ออก</button>`
-                    : '';
+        function getStatusBadgeHtml(record) {
+            if (record.isAbsentPlaceholder) {
+                return '<span class="badge bg-danger bg-opacity-10 text-danger border border-danger border-opacity-25">ยังไม่มาลงเวลา</span>';
+            }
+            if (record.isOvernightOut) {
+                return '<span class="badge bg-info bg-opacity-10 text-info border border-info border-opacity-25"><i class="bi bi-moon-stars me-1"></i>ออกเวรข้ามคืน</span>';
+            }
+            if (record.hasIn && record.hasOut) {
+                return '<span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25"><i class="bi bi-check-circle-fill me-1"></i>ปฏิบัติงานครบถ้วน</span>';
+            }
+            return '<span class="badge bg-warning bg-opacity-10 text-warning border border-warning border-opacity-25"><span class="live-pulse-dot"></span>กำลังปฏิบัติงาน</span>';
+        }
 
-                return `
-                    <tr>
-                        <td>
-                            <div class="d-flex align-items-center gap-2">
-                                ${getAvatarBadgeHtml(r.name)}
-                                <div>
-                                    <div class="fw-medium">${escapeHtml(r.name)}</div>
-                                    <div>${getShiftBadgesHtml(r)}</div>
+        function getPhotoButtonsHtml(record) {
+            const btns = [];
+            if (record.checkInImage) {
+                btns.push(`<button type="button" class="btn btn-sm btn-outline-primary" onclick="previewPhoto('${escapeAttr(record.checkInImage)}', 'ภาพเข้างาน - ${escapeAttr(record.name)}')">
+                    <i class="bi bi-image"></i> เข้างาน
+                </button>`);
+            }
+            if (record.checkOutImage) {
+                btns.push(`<button type="button" class="btn btn-sm btn-outline-danger" onclick="previewPhoto('${escapeAttr(record.checkOutImage)}', 'ภาพออกงาน - ${escapeAttr(record.name)}')">
+                    <i class="bi bi-image"></i> ออกงาน
+                </button>`);
+            }
+            return btns.length > 0 ? `<div class="d-inline-flex flex-wrap gap-1 justify-content-center">${btns.join('')}</div>` : '<span class="text-muted small">-</span>';
+        }
+
+        function renderAttendanceRecords() {
+            const items = getFilteredAttendanceItems();
+            const countBadge = document.getElementById('recordCountBadge');
+            if (countBadge) countBadge.textContent = `${items.length} รายการ`;
+
+            // 1) Render Table View
+            const tbody = document.getElementById('attendanceTableBody');
+            if (tbody) {
+                if (items.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted py-4">ไม่พบข้อมูลตามเงื่อนไขที่เลือก</td></tr>';
+                } else {
+                    tbody.innerHTML = items.map(r => `
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="avatar-circle" style="background:${getAvatarColor(r.name)}">${escapeHtml(getInitials(r.name))}</span>
+                                    <div>
+                                        <div class="fw-medium">${escapeHtml(r.name)}</div>
+                                        <div class="mt-1">${getShiftBadges(r)}</div>
+                                    </div>
                                 </div>
-                            </div>
-                        </td>
-                        <td class="text-center text-success fw-medium">${r.checkInTime || '-'}</td>
-                        <td class="text-center text-danger fw-medium">${r.checkOutTime || '-'}</td>
-                        <td class="text-center small">${r.workTime || '-'}</td>
-                        <td class="text-center">${statusBadge}</td>
-                        <td class="text-center">${inPhotoBtn}${outPhotoBtn || (!inPhotoBtn ? '-' : '')}</td>
-                    </tr>
-                `;
-            }).join('');
+                            </td>
+                            <td class="text-center fw-medium">${r.checkInTime ? `${escapeHtml(r.checkInTime)} น.` : '<span class="text-muted">-</span>'}</td>
+                            <td class="text-center fw-medium">${r.checkOutTime ? `${escapeHtml(r.checkOutTime)} น.` : '<span class="text-muted">-</span>'}</td>
+                            <td class="text-center small">${r.workTime ? escapeHtml(r.workTime) : '<span class="text-muted">-</span>'}</td>
+                            <td class="text-center">${getStatusBadgeHtml(r)}</td>
+                            <td class="text-center">${getPhotoButtonsHtml(r)}</td>
+                        </tr>
+                    `).join('');
+                }
+            }
 
-            if (cardsWrap) {
-                cardsWrap.innerHTML = filtered.map(r => {
-                    let statusBadge = '<span class="status-pill bg-warning bg-opacity-10 text-warning"><span class="live-pulse-dot"></span> ปฏิบัติงานอยู่</span>';
-                    if (r.isAbsentRow) {
-                        statusBadge = '<span class="status-pill bg-danger bg-opacity-10 text-danger"><i class="bi bi-person-x-fill"></i> ยังไม่มาลงเวลา</span>';
-                    } else if (r.isOvernightOut || (!r.hasIn && r.hasOut)) {
-                        statusBadge = '<span class="status-pill bg-info bg-opacity-10 text-info"><i class="bi bi-moon-stars-fill"></i> ออกเวรข้ามคืน</span>';
-                    } else if (r.hasOut) {
-                        statusBadge = '<span class="status-pill bg-success bg-opacity-10 text-success"><i class="bi bi-check-circle-fill"></i> ครบถ้วน</span>';
-                    }
-
-                    const inPhotoBtn = r.checkInImage
-                        ? `<button type="button" class="btn btn-sm btn-outline-primary flex-fill" onclick="previewPhoto('${escapeAttr(r.name)} (เข้างาน)', '${escapeAttr(r.checkInImage)}')"><i class="bi bi-image me-1"></i>รูปเข้างาน</button>`
-                        : '';
-                    const outPhotoBtn = r.checkOutImage
-                        ? `<button type="button" class="btn btn-sm btn-outline-danger flex-fill" onclick="previewPhoto('${escapeAttr(r.name)} (ออกงาน)', '${escapeAttr(r.checkOutImage)}')"><i class="bi bi-image me-1"></i>รูปออกงาน</button>`
-                        : '';
-
-                    return `
-                        <div class="col-md-6 col-lg-4">
-                            <div class="staff-record-card d-flex flex-column justify-content-between gap-2">
-                                <div class="d-flex justify-content-between align-items-start gap-2">
+            // 2) Render Card View (เหมาะสำหรับมือถือ)
+            const cardsWrapper = document.getElementById('attendanceCardsWrapper');
+            if (cardsWrapper) {
+                if (items.length === 0) {
+                    cardsWrapper.innerHTML = '<div class="col-12 text-center text-muted py-4">ไม่พบข้อมูลตามเงื่อนไขที่เลือก</div>';
+                } else {
+                    cardsWrapper.innerHTML = items.map(r => `
+                        <div class="col-md-6 col-xl-4">
+                            <div class="record-mobile-card d-flex flex-column justify-content-between gap-2">
+                                <div class="d-flex align-items-center justify-content-between gap-2">
                                     <div class="d-flex align-items-center gap-2">
-                                        ${getAvatarBadgeHtml(r.name)}
+                                        <span class="avatar-circle" style="background:${getAvatarColor(r.name)}">${escapeHtml(getInitials(r.name))}</span>
                                         <div>
                                             <div class="fw-semibold">${escapeHtml(r.name)}</div>
-                                            <div>${getShiftBadgesHtml(r)}</div>
+                                            <div>${getShiftBadges(r)}</div>
                                         </div>
                                     </div>
-                                    ${statusBadge}
+                                    <div>${getStatusBadgeHtml(r)}</div>
                                 </div>
-                                <div class="d-flex justify-content-between small border-top border-bottom py-2 my-1">
-                                    <div><span class="text-muted">เข้า:</span> <strong class="text-success">${r.checkInTime || '-'}</strong></div>
-                                    <div><span class="text-muted">ออก:</span> <strong class="text-danger">${r.checkOutTime || '-'}</strong></div>
-                                    <div><span class="text-muted">รวม:</span> <strong>${r.workTime ? r.workTime.split(' ')[0] + ' ชม.' : '-'}</strong></div>
+
+                                <div class="row g-2 small text-center my-1">
+                                    <div class="col-6">
+                                        <div class="p-2 rounded bg-primary bg-opacity-10">
+                                            <div class="text-muted" style="font-size:0.72rem;">เวลาเข้างาน</div>
+                                            <div class="fw-semibold text-primary">${r.checkInTime ? escapeHtml(r.checkInTime) + ' น.' : '-'}</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="p-2 rounded bg-success bg-opacity-10">
+                                            <div class="text-muted" style="font-size:0.72rem;">เวลาออกงาน</div>
+                                            <div class="fw-semibold text-success">${r.checkOutTime ? escapeHtml(r.checkOutTime) + ' น.' : '-'}</div>
+                                        </div>
+                                    </div>
                                 </div>
-                                <div class="d-flex gap-2">
-                                    ${inPhotoBtn}${outPhotoBtn || (!inPhotoBtn ? '<span class="text-muted small">ไม่มีภาพถ่าย</span>' : '')}
+
+                                <div class="d-flex align-items-center justify-content-between pt-2 border-top small">
+                                    <span class="text-muted"><i class="bi bi-clock me-1"></i>${r.workTime ? escapeHtml(r.workTime) : 'รอลงเวลาออก'}</span>
+                                    <div>${getPhotoButtonsHtml(r)}</div>
                                 </div>
                             </div>
                         </div>
-                    `;
-                }).join('');
+                    `).join('');
+                }
             }
+        }
+
+        function previewPhoto(url, title) {
+            const { thumbUrl, viewUrl } = normalizeDriveImageUrl(url);
+            Swal.fire({
+                title: title || 'หลักฐานภาพถ่าย',
+                html: `
+                    <div class="my-2">
+                        <img src="${escapeHtml(thumbUrl)}"
+                             alt="ภาพถ่ายยืนยันตัวตน"
+                             class="img-fluid rounded shadow-sm"
+                             style="max-height: 420px; object-fit: contain;"
+                             onerror="this.onerror=null;this.src='https://placehold.co/480x320/1e293b/ffffff?text=ไม่สามารถโหลดภาพตัวอย่างได้';">
+                    </div>
+                    <div class="mt-3">
+                        <a href="${escapeHtml(viewUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-primary">
+                            <i class="bi bi-box-arrow-up-right me-1"></i> เปิดภาพขนาดเต็มใน Google Drive
+                        </a>
+                    </div>
+                `,
+                confirmButtonText: 'ปิด',
+                width: 560
+            });
         }
 
         function copyExecutiveSummary() {
@@ -2236,124 +2539,171 @@
             }
 
             const d = latestDashboardData;
+            const notOut = d.notCheckout || [];
+            const absent = d.absentList || [];
+
             const lines = [
                 `📊 สรุปการปฏิบัติงาน หน่วยกู้ชีพ อบต.พลับพลาไชย`,
-                `📅 ประจำวันที่: ${d.dateStr}`,
+                `📅 วันที่: ${d.dateStr} (อัปเดต ${d.updatedAt} น.)`,
                 `------------------------------`,
-                `✅ มาปฏิบัติงาน: ${d.checkInCount ?? 0} คน`,
-                `🚪 ลงเวลาออกแล้ว: ${d.checkOutCount ?? 0} คน`,
-                `⏳ กำลังปฏิบัติงาน (ยังไม่ลงเวลาออก): ${(d.notCheckout || []).length} คน`,
-                `❌ ยังไม่มาลงเวลา: ${(d.absentList || []).length} คน`
+                `👥 มาปฏิบัติงาน: ${d.checkInCount || 0} / ${d.totalStaff || 0} คน`,
+                `🚪 ลงเวลาออกแล้ว: ${d.checkOutCount || 0} คน`,
+                `⏳ กำลังปฏิบัติงาน (ยังไม่ลงเวลาออก): ${notOut.length} คน`,
+                notOut.length > 0 ? notOut.map(n => `  • ${n}`).join('\n') : '  - ไม่มี -',
+                `❌ ยังไม่พบข้อมูลการเข้างาน: ${absent.length} คน`,
+                absent.length > 0 ? absent.map(n => `  • ${n}`).join('\n') : '  - ไม่มี -'
             ];
 
-            if (d.notCheckout && d.notCheckout.length > 0) {
-                lines.push(`\n🟡 กำลังปฏิบัติงานอยู่: ${d.notCheckout.join(', ')}`);
-            }
-            if (d.absentList && d.absentList.length > 0) {
-                lines.push(`🔴 ยังไม่พบข้อมูลเข้างาน: ${d.absentList.join(', ')}`);
-            }
+            const summaryText = lines.join('\n');
 
-            const textToCopy = lines.join('\n');
-            const textarea = document.createElement('textarea');
-            textarea.value = textToCopy;
-            textarea.style.position = 'fixed';
-            textarea.style.opacity = '0';
-            document.body.appendChild(textarea);
-            textarea.select();
+            // ใช้ document.execCommand('copy') เพื่อให้ทำงานได้แม้อยู่ภายใน iframe
+            const tempArea = document.createElement('textarea');
+            tempArea.value = summaryText;
+            tempArea.style.position = 'fixed';
+            tempArea.style.opacity = '0';
+            document.body.appendChild(tempArea);
+            tempArea.select();
 
             try {
-                document.execCommand('copy');
-                Swal.fire({
-                    icon: 'success',
-                    title: 'คัดลอกข้อความสรุปสำเร็จ',
-                    text: 'สามารถนำไปวางส่งต่อใน LINE หรือ Telegram ได้ทันที',
-                    timer: 1800,
-                    showConfirmButton: false
-                });
+                const ok = document.execCommand('copy');
+                document.body.removeChild(tempArea);
+                if (ok) {
+                    Swal.fire({
+                        toast: true,
+                        position: 'top-end',
+                        icon: 'success',
+                        title: 'คัดลอกสรุปยอดส่งแชตเรียบร้อยแล้ว',
+                        showConfirmButton: false,
+                        timer: 1800
+                    });
+                } else {
+                    throw new Error('copy command failed');
+                }
             } catch (_) {
-                Swal.fire('ไม่สามารถคัดลอกอัตโนมัติได้', textToCopy, 'info');
-            } finally {
-                document.body.removeChild(textarea);
+                if (tempArea.parentNode) document.body.removeChild(tempArea);
+                Swal.fire({
+                    title: 'คัดลอกข้อความสรุป',
+                    input: 'textarea',
+                    inputValue: summaryText,
+                    confirmButtonText: 'ปิด'
+                });
             }
         }
 
-        function previewPhoto(title, url) {
-            // แปลงลิงก์ Google Drive รูปแบบเก่า (uc?id=...) ให้เป็น thumbnail เพื่อแสดงรูปได้ไม่แตก
-            let displayUrl = url;
-            let openFullUrl = url;
-            const driveIdMatch = String(url || '').match(/[?&]id=([a-zA-Z0-9_-]+)/);
-            if (driveIdMatch && String(url).includes('drive.google.com')) {
-                const fileId = driveIdMatch[1];
-                displayUrl = `https://drive.google.com/thumbnail?id=${fileId}&sz=w1000`;
-                openFullUrl = `https://drive.google.com/file/d/${fileId}/view`;
-            }
-
-            Swal.fire({
-                title: title,
-                imageUrl: displayUrl,
-                imageAlt: title,
-                imageWidth: 420,
-                confirmButtonText: 'ปิดหน้าต่าง',
-                footer: `<a href="${openFullUrl}" target="_blank" rel="noopener noreferrer">เปิดรูปภาพขนาดเต็มในแท็บใหม่</a>`
-            });
-        }
-
-        // ส่งออกตารางลงเวลาเป็นไฟล์ CSV (เปิดด้วย Excel ภาษาไทยได้ไม่เพี้ยน)
         function exportDashboardCSV() {
-            if (!latestDashboardData || !latestDashboardData.records || latestDashboardData.records.length === 0) {
-                Swal.fire('ไม่มีข้อมูล', 'ไม่มีรายการลงเวลาสำหรับส่งออกในวันที่เลือก', 'info');
+            if (!latestDashboardData) {
+                Swal.fire('ยังไม่มีข้อมูล', 'กรุณาโหลดข้อมูล Dashboard ก่อนส่งออกไฟล์', 'info');
                 return;
             }
 
-            const headers = ['วันที่', 'ชื่อ-นามสกุล', 'เวลาเข้างาน', 'เวลาออกงาน', 'ระยะเวลาทำงาน', 'สถานะ'];
-            const rows = latestDashboardData.records.map(r => {
-                let statusText = 'ปฏิบัติงานอยู่';
-                if (r.isOvernightOut || (!r.hasIn && r.hasOut)) {
-                    statusText = 'ออกเวรข้ามคืน';
-                } else if (r.hasOut) {
-                    statusText = 'ครบถ้วน';
-                }
-                return [
+            const records = latestDashboardData.records || [];
+            const absent = latestDashboardData.absentList || [];
+
+            const header = ['วันที่', 'ชื่อ-นามสกุล', 'เวลาเข้างาน', 'เวลาออกงาน', 'ระยะเวลาทำงาน', 'สถานะ'];
+            const rows = [header];
+
+            records.forEach(r => {
+                let status = 'กำลังปฏิบัติงาน';
+                if (r.isOvernightOut) status = 'ออกเวรข้ามคืน';
+                else if (r.hasIn && r.hasOut) status = 'ปฏิบัติงานครบถ้วน';
+
+                rows.push([
                     latestDashboardData.dateStr,
                     r.name,
                     r.checkInTime || '-',
                     r.checkOutTime || '-',
                     r.workTime || '-',
-                    statusText
-                ];
+                    status
+                ]);
             });
 
-            const csvLines = [headers, ...rows]
-                .map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(','))
+            absent.forEach(name => {
+                rows.push([
+                    latestDashboardData.dateStr,
+                    name,
+                    '-',
+                    '-',
+                    '-',
+                    'ยังไม่มาลงเวลา'
+                ]);
+            });
+
+            const csvContent = '\uFEFF' + rows
+                .map(cols => cols.map(val => `"${String(val || '').replace(/"/g, '""')}"`).join(','))
                 .join('\n');
 
-            // ใส่ BOM (\uFEFF) เพื่อให้ Microsoft Excel อ่านภาษาไทยได้ถูกต้อง
-            const blob = new Blob(['\uFEFF' + csvLines], { type: 'text/csv;charset=utf-8;' });
-            const url = URL.createObjectURL(blob);
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
             const link = document.createElement('a');
-            link.href = url;
-            link.download = `attendance_report_${latestDashboardData.dateStr}.csv`;
+            link.href = URL.createObjectURL(blob);
+            link.download = `รายงานลงเวลา_${latestDashboardData.dateStr}.csv`;
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
-            URL.revokeObjectURL(url);
+            URL.revokeObjectURL(link.href);
+
+            Swal.fire({
+                toast: true,
+                position: 'top-end',
+                icon: 'success',
+                title: 'ดาวน์โหลดไฟล์ CSV เรียบร้อยแล้ว',
+                showConfirmButton: false,
+                timer: 1800
+            });
         }
 
         // ------------------------------------------
-        // 11. Security Utilities (XSS Protection)
+        // 11. Application Bootstrap (DOMContentLoaded)
         // ------------------------------------------
-        function escapeHtml(str) {
-            return String(str || '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;');
-        }
+        document.addEventListener('DOMContentLoaded', async () => {
+            initAppearance();
+            updateEnvBadge();
+            renderRecentNameChips();
 
-        function escapeAttr(str) {
-            return String(str || '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
-        }
+            // ตั้งค่าปี พ.ศ. และวันที่เริ่มต้นใน Dashboard
+            const yearEl = document.getElementById('currentYear');
+            if (yearEl) yearEl.textContent = new Date().getFullYear() + 543;
+
+            const dashDateEl = document.getElementById('dashboardDateFilter');
+            if (dashDateEl) dashDateEl.value = getTodayISO();
+
+            // เดินนาฬิกาเวลาไทย
+            updateThaiDateTime();
+            setInterval(updateThaiDateTime, 1000);
+
+            // ตรวจสอบว่าเปิดเข้าหน้า Dashboard โดยตรงหรือไม่ (?page=dashboard)
+            const urlPage = new URLSearchParams(window.location.search).get('page');
+            if (GAS_INITIAL_PAGE === 'dashboard' || urlPage === 'dashboard') {
+                switchPage('dashboard');
+            }
+
+            // โหลดรายชื่อเจ้าหน้าที่และค่าตั้งค่าพิกัดจาก Google Sheet
+            try {
+                const [names, config] = await Promise.all([
+                    callServer('getNames'),
+                    callServer('getConfigValues')
+                ]);
+
+                fillNameList(names || []);
+
+                if (config) {
+                    MAX_DISTANCE_METERS = Number(config.maxDistance) > 0 ? Number(config.maxDistance) : 100;
+                    TARGET_LATITUDE = Number(config.targetLatitude) || TARGET_LATITUDE;
+                    TARGET_LONGITUDE = Number(config.targetLongitude) || TARGET_LONGITUDE;
+                }
+            } catch (err) {
+                console.error('Initialization error:', err);
+                const selectEl = document.getElementById('name');
+                if (selectEl) {
+                    selectEl.innerHTML = '<option value="">-- โหลดรายชื่อไม่สำเร็จ (กดรีเฟรชเพื่อลองใหม่) --</option>';
+                }
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'ไม่สามารถเชื่อมต่อฐานข้อมูลได้',
+                    html: `<div class="small text-muted mb-2">${escapeHtml(err.message || 'การเชื่อมต่อ Web App API ขัดข้อง')}</div>
+                           กรุณาตรวจสอบว่าได้ตั้งค่า <b>SPREADSHEET_ID</b> และกด <b>Deploy (New version)</b> ใน Google Apps Script เรียบร้อยแล้ว`
+                });
+            }
+        });
     </script>
 </body>
 </html>
